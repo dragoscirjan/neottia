@@ -1,123 +1,37 @@
-# Validation
+# Validating Neottia
 
-Read before validating, committing, pushing, or publishing. Use configured checks for the changed files and behavior. Do not invent commands or thresholds.
+## Required checks
 
-Record each check that ran. If a required check cannot run, state why. Do not claim that an unexecuted check passed.
+Run configured checks from the active isolated repository root. Do not invent commands or thresholds.
 
-## Every change
-
-- Review status and the complete diff. Keep changes within approved scope and preserve unrelated work.
-- Check documentation, examples, paths, and links against implemented behavior.
-- Report each check as passed, failed, not run, or unsupported. An unexecuted check has not passed.
-- Run `git diff --check`.
-- Remove generated changes created by validation only when they are known artifacts and contain no user work.
-- Run `mise run validate` before pushing unless the task changes only files that cannot affect that task. Record any narrower validation and the reason the full task did not run.
-
-## Code changes
-
-- Load the generic `coding` skill, then `coding-with-rules`, and every matching language or extension reference in the wrapper's declared order.
-- Build every affected package through mise.
-- Run focused tests while developing and the applicable workspace validation before pushing.
-- Confirm that integration tests use temporary directories and leave the repository and worktree unchanged.
-- Check public API, configuration, persisted-data, adapter, and package compatibility when the change touches those boundaries.
-- Add a Changeset for each user-visible published-package change.
-- Report the code indexer used, its repository scope, and any reliability limitation encountered.
-
-## Skill changes
-
-When a change adds or modifies a skill:
-
-- Verify that every `SKILL.md` has valid `name` and `description` frontmatter.
-- Verify that each skill directory name matches its declared `name`.
-- Verify that Pi and OpenCode discover the skill from `.agents/skills/`.
-- Check relative references, supporting files, and command examples.
-- Confirm that harness-specific behavior is explicit and does not appear as portable Agent Skills behavior.
-- Confirm that copied assets contain no credentials, personal paths, or repository-specific assumptions that conflict with Neottia.
-
-## Coding-skill changes
-
-When a change adds or modifies `coding` or a `coding-*` skill:
-
-- Confirm that all coding skills are sibling directories directly under `.agents/skills/`.
-- Confirm that `coding-with-rules` requires `coding`, maps each supported language and extension to an existing reference, and loads base-language guidance before extension-specific guidance.
-- Confirm that dependencies resolve through advertised skill names and paths without a harness-specific Skill tool or assumed native `requires` loader.
-- Test generic-to-wrapper-to-language-to-extension load order, missing-dependency or missing-reference stops, and dependency-cycle rejection when those relationships exist.
-- Confirm that language references contain language rules and extension references contain only their extension-specific differences. Keep shared workflow rules in `coding`.
-- Confirm that project configuration takes precedence over fallback tools.
-- Confirm that no skill installs, replaces, or reconfigures tools without owner approval.
-- Confirm that numeric thresholds come only from project configuration.
-- Check source links and maintenance notes for external guidance.
-- Verify flat discovery in Pi and OpenCode.
-
-## Workspace-skill changes
-
-When a change modifies `isolated-workspace` or `cleanup-workspaces`:
-
-- Exercise the configured Git procedure in a disposable repository.
-- Exercise the Jujutsu procedure in a disposable repository when the changed behavior claims Jujutsu support.
-- Test relevant safety stops, not only the successful path.
-- Confirm that `AGENTS.md` supplies all required workspace configuration.
-- Confirm that workspace commands remain in the skills and are not duplicated in project policy files.
-- Confirm that repository identity lookup remains memory or context first, falls back to Git only on a miss, and stores only safe derived identity data.
+- Every change: review status and the complete diff, confirm approved scope, preserve unrelated work, check documentation/examples/paths/links against behavior, and run `git diff --check`. Remove validation output only when it is a known artifact without user work.
+- Before pushing: run `mise run validate` unless changed files cannot affect that task. Record narrower checks and the reason for excluding full validation.
+- Code: follow the coding-skill load order in `CONTRIBUTING.md`, build affected packages through mise, run focused tests during development and applicable workspace validation before pushing. Check relevant API, configuration, persisted-data, adapter, and package compatibility. Verify integration tests use temporary directories and leave checkouts unchanged. Require Changesets for user-visible published-package changes. Report the indexer, repository scope, and reliability limits.
+- Skills: check valid `name`/`description` frontmatter, directory/name agreement, relative references, supporting files, and command examples. Verify Pi/OpenCode discovery under `.agents/skills/`; distinguish harness-specific behavior from portable Agent Skills behavior. Check copied assets for credentials, personal paths, and conflicting repository assumptions.
+- Coding skills: verify sibling placement under `.agents/skills/`, the wrapper's required `coding` dependency, existing language/extension targets, and base-language-before-extension order. Test generic-to-wrapper-to-language-to-extension loading, missing-target stops, and cycle rejection where applicable. Resolve dependencies through advertised names/paths, not a harness-specific loader. Keep shared workflow in `coding`, language rules in language references, and only extension differences in extension references. Check project-configuration precedence, owner approval for tool changes, configured-only numeric thresholds, external source links, and maintenance notes.
+- Workspace skills: exercise changed Git behavior and safety stops in a disposable repository; exercise Jujutsu too when claimed. Check complete `AGENTS.md` configuration and keep workspace commands in skills. Verify identity lookup uses memory/context first, Git only on a miss, and stores only safe derived identity.
+- Markdown/documentation: follow `DOCUMENTATION.md`, assess documentation impact, and explain any no-change decision. Run `mise run docs:check` for changed documentation sources, examples, schemas, catalogs, or relevant instruction links. Review headings, local/relevant external links, fences, commands, paths, and examples. Build VitePress when user documentation or site configuration changes; check the root README summary when its scope changes. Report rendering, executed examples, agent walkthroughs, and actual user tests separately.
+- Releases: verify Changesets-managed versions, release-task-generated `packages/release/release-manifest.json`, package contents, and affected public entry points. Publishing, tagging, releasing, merging, and release-environment changes require explicit owner instruction.
 
 ## Instruction changes
 
-- Check scope, phase routes, references, and required targets for missing files, conflicts, duplication, and ambiguity.
-- Check requirement load order, missing targets, and cycles using the project's actual dependency convention.
-- Verify selected skill metadata and complete support files.
-- Preserve safety rules, approval gates, validation requirements, and publication authority. Record approval for consequential instruction changes.
+Check scope, routes, references, actual prerequisite order, selected skill metadata, and complete supporting files. Detect missing/stale targets, conflicts, ambiguity, duplication, and cycles. Record approval for consequential changes and preserve security, gates, validation, and owner authority unless separately approved.
 
-When a change modifies `AGENTS.md`, `CONTRIBUTING.md`, `VALIDATION.md`, or instruction routing metadata:
+For root policy or instruction-routing changes, verify that:
 
-- Confirm that `AGENTS.md` contains startup routing, project configuration, always-on security rules, and owner authority rather than detailed procedures.
-- Confirm that every deferred document or mandatory skill has a clear trigger.
-- Confirm that planning or code inspection loads `CONTRIBUTING.md`.
-- Confirm that mutation requires `isolated-workspace` and that any helper/configured-path mismatch stops for an explicit owner-approved resolution.
-- Confirm that implementation or documentation changes load `DOCUMENTATION.md`, that implementation loads `document-project`, and that documentation writing also loads `asd-ste100-technical` and `unslop`.
-- Confirm that validation, commits, pushes, and publication require `VALIDATION.md`.
-- Confirm that cleanup requires `cleanup-workspaces`.
-- Confirm that instruction drift requires `instruction-maintenance` before an adaptation proposal.
-- Confirm that instruction mutation requires owner approval of the exact proposal.
-- Check for missing targets, stale paths, duplicated policy, conflicting rules, ambiguous triggers, and dependency cycles.
-- Confirm that security boundaries, validation requirements, and owner authority did not weaken without separate explicit approval.
+- `AGENTS.md` holds startup routes, project configuration, always-on security, and owner authority, not detailed procedures. Every deferred document and mandatory skill has a clear trigger.
+- Planning/code inspection loads `CONTRIBUTING.md`; mutation requires `isolated-workspace`; helper/path mismatches stop for owner resolution.
+- Implementation/documentation changes load `DOCUMENTATION.md`; implementation loads `document-project`; drafting loads `asd-ste100-technical` and `unslop`, with `unslop` used for the final pass.
+- Validation, commits, pushes, and publication load `VALIDATION.md`; cleanup loads `cleanup-workspaces`; instruction drift loads `instruction-maintenance` before a proposal, and instruction edits require approval of that exact proposal.
 
-## Markdown and documentation changes
+## Limitations
 
-Use `DOCUMENTATION.md` for the approved engine, configuration, sources, and canonical commands.
+Installation, tool reconfiguration, failure suppression, lowered thresholds, or replacing a missing gate with a no-op require approval. Keep blocked checks blocked until an explicit owner decision; do not label substitutes as the original gate.
 
-- Load `document-project` and `asd-ste100-technical`, then load `unslop` for the final writing pass.
-- Assess documentation impact during implementation. Update affected documentation or give a concrete no-change reason.
-- Run `mise run docs:check` when documentation sources, examples, schemas, catalogs, or relevant instruction links change.
-- Report builds, executed examples, agent walkthroughs, and actual user testing separately. Rendering does not prove task usability.
-- Review heading order and section structure.
-- Check local links and relevant external links.
-- Review code fences, commands, paths, and examples manually.
-- Use sentence-case headings and direct, concrete language.
-- Build the VitePress site when user documentation or its configuration changes.
-- Confirm that the root README still summarizes the user documentation when its scope changes.
+A passing build proves neither example correctness, reader comprehension, live service behavior, nor production compatibility. Static reference checks do not prove live harness loading.
 
-## Release changes
+## Completion
 
-- Confirm that versions changed through Changesets, not direct package manifest edits.
-- Confirm that `packages/release/release-manifest.json` was generated by the approved release task.
-- Verify package contents and public entry points for affected published modules.
-- Do not publish, tag, create a release, merge, or change release environments without explicit owner instruction.
+Report changed files, applicable checks as passed/failed/not run/unsupported, reasons for unrun checks, indexing limits, risks, follow-up work, and remaining owner actions. Unexecuted checks have not passed. Include this report before pushing or opening a PR.
 
-## Limits and completion
-
-Obtain approval before installing or reconfiguring tools, suppressing failures, lowering thresholds, or replacing a missing gate with a no-op. A passing build does not prove example correctness, reader comprehension, live service behavior, or production compatibility.
-
-Report each applicable check as passed, failed, not run, or unsupported. Distinguish static reference checks from observed live harness loading. Keep a blocked check blocked until an explicit owner decision; do not present a substitute as the original gate.
-
-Required documentation is part of completion. Report changed files, check results, gaps, and remaining owner actions. If a required check is blocked, obtain an explicit owner decision before calling the work complete. Validation does not authorize publication.
-
-## Publication report
-
-Before pushing or opening a pull request, summarize:
-
-- changed files;
-- checks that passed;
-- checks that failed;
-- checks that did not run and why;
-- code-indexing limitations;
-- remaining risks or follow-up work.
+Required documentation is part of completion. Obtain an explicit owner decision for blocked documentation or required checks before claiming completion. Validation grants no publication authority.
