@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "harness": "pi",
+  "provider": "openai-codex",
+  "model": "gpt-6.1-sol",
+  "thinkingLevel": "high",
+  "limits": {
+    "wallClockSeconds": 300,
+    "toolCalls": 40,
+    "attempts": 1,
+    "repairAttempts": 0,
+    "totalTokens": null,
+    "spendUsd": 2,
+    "spendMode": "monitored"
+  }
+}

@@ -24,7 +24,7 @@
     "@neottia/config-registry": "workspace:^",
     "@neottia/memory-core": "workspace:*",
     "@opencode-ai/plugin": "^1.18.34",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@neottia/testkit": "workspace:*",

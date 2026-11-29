@@ -1,4 +1,5 @@
 <!-- PROJECT_NAME: Verified project name. -->
+
 # Documenting {{PROJECT_NAME}}
 
 ## Audience and tasks

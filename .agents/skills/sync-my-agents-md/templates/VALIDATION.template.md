@@ -1,4 +1,5 @@
 <!-- PROJECT_NAME: Verified project name. -->
+
 # Validating {{PROJECT_NAME}}
 
 ## Required checks

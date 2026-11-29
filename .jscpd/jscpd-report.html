@@ -58,19 +58,19 @@
         <div class="dashboard">
           <div class="stat-card stat-blue">
             <h3>Total Files</h3>
-            <div class="val">280</div>
+            <div class="val">305</div>
           </div>
           <div class="stat-card stat-green">
             <h3>Total Lines of Code</h3>
-            <div class="val">47703</div>
+            <div class="val">52868</div>
           </div>
           <div class="stat-card stat-yellow">
             <h3>Number of Clones</h3>
-            <div class="val">85</div>
+            <div class="val">102</div>
           </div>
           <div class="stat-card stat-red">
             <h3>Duplicated Lines</h3>
-            <div class="val">770 (1.61%)</div>
+            <div class="val">946 (1.79%)</div>
           </div>
         </div>
       </section>
@@ -102,27 +102,36 @@
             </tr>
             
             <tr>
-              <td><a href="#cpp-clones">cpp</a></td>
+              <td><a href="#c-header-clones">c-header</a></td>
               <td>1</td>
-              <td>145</td>
+              <td>34</td>
               <td>0</td>
               <td>0 (0.00%)</td>
               <td>0 (0.00%)</td>
             </tr>
             
             <tr>
+              <td><a href="#cpp-clones">cpp</a></td>
+              <td>6</td>
+              <td>718</td>
+              <td>3</td>
+              <td>32 (4.46%)</td>
+              <td>234 (4.79%)</td>
+            </tr>
+            
+            <tr>
               <td><a href="#javascript-clones">javascript</a></td>
-              <td>12</td>
-              <td>487</td>
-              <td>0</td>
-              <td>0 (0.00%)</td>
-              <td>0 (0.00%)</td>
+              <td>24</td>
+              <td>2363</td>
+              <td>3</td>
+              <td>28 (1.18%)</td>
+              <td>195 (1.15%)</td>
             </tr>
             
             <tr>
               <td><a href="#json-clones">json</a></td>
               <td>2</td>
-              <td>77</td>
+              <td>92</td>
               <td>0</td>
               <td>0 (0.00%)</td>
               <td>0 (0.00%)</td>
@@ -131,7 +140,7 @@
             <tr>
               <td><a href="#markdown-clones">markdown</a></td>
               <td>33</td>
-              <td>1295</td>
+              <td>1317</td>
               <td>0</td>
               <td>0 (0.00%)</td>
               <td>0 (0.00%)</td>
@@ -139,8 +148,8 @@
             
             <tr>
               <td><a href="#twig-clones">twig</a></td>
-              <td>7</td>
-              <td>106</td>
+              <td>8</td>
+              <td>132</td>
               <td>0</td>
               <td>0 (0.00%)</td>
               <td>0 (0.00%)</td>
@@ -148,20 +157,20 @@
             
             <tr>
               <td><a href="#typescript-clones">typescript</a></td>
-              <td>224</td>
-              <td>45583</td>
-              <td>85</td>
-              <td>770 (1.69%)</td>
-              <td>5741 (1.80%)</td>
+              <td>230</td>
+              <td>48202</td>
+              <td>96</td>
+              <td>886 (1.84%)</td>
+              <td>6377 (1.90%)</td>
             </tr>
             
             <tr style="font-weight: 700;">
               <td>Total</td>
-              <td>280</td>
-              <td>47703</td>
-              <td>85</td>
-              <td>770 (1.61%)</td>
-              <td>5741 (1.68%)</td>
+              <td>305</td>
+              <td>52868</td>
+              <td>102</td>
+              <td>946 (1.79%)</td>
+              <td>6806 (1.80%)</td>
             </tr>
           </tbody>
         </table>
@@ -172,19 +181,225 @@
     
     <div class="card">
       <section class="clone-section">
+        <a name="cpp-clones"></a>
+        <h2>cpp</h2>
+        <div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/native/backend.cc (Line 92:28 - Line 98:40),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/native/backend.cc (Line 122:29 - Line 128:40)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-cpp-1')">Show code</button>
+            </div>
+            <pre id="code-cpp-1" class="code-block">napi_value InspectLocalPath(napi_env env, napi_callback_info info) {
+  size_t argc = 1;
+  napi_value argv[1];
+  napi_get_cb_info(env, info, &#38;argc, argv, nullptr, nullptr);
+  std::string path;
+  if (argc != 1 || !ReadPath(env, argv[0], &#38;path)) {
+    napi_throw_type_error(env, nullptr, &#34;inspectLocalPath requires one path&#34;);</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/native/freebsd_backend.cc (Line 80:39 - Line 92:45),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/native/macos_backend.cc (Line 73:95 - Line 85:45)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-cpp-2')">Show code</button>
+            </div>
+            <pre id="code-cpp-2" class="code-block">  inspection-&#62;atomic_no_replace = true;
+  bool durability = false;
+  const int durability_error = SupportsRequiredDurability(path, &#38;durability);
+  if (durability_error != 0) return durability_error;
+  inspection-&#62;durability = durability;
+  return 0;
+}
+
+int SupportsLocalPath(const char* path, bool* supported) {
+  LocalPathInspection inspection;
+  const int error = InspectLocalPath(path, &#38;inspection);
+  if (error != 0) return error;
+  *supported = inspection.filesystem_type == &#34;ufs&#34; &#38;&#38; inspection.local &#38;&#38; inspection.writable &#38;&#38;</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/native/linux_backend.cc (Line 83:37 - Line 94:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/native/windows_backend.cc (Line 183:95 - Line 194:2)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-cpp-3')">Show code</button>
+            </div>
+            <pre id="code-cpp-3" class="code-block">  inspection-&#62;durability = certified;
+  return 0;
+}
+
+int SupportsLocalPath(const char* path, bool* supported) {
+  LocalPathInspection inspection;
+  const int error = InspectLocalPath(path, &#38;inspection);
+  if (error != 0) return error;
+  *supported = inspection.local &#38;&#38; inspection.writable &#38;&#38; inspection.hard_links &#38;&#38; inspection.stable_identity &#38;&#38;
+               inspection.atomic_no_replace &#38;&#38; inspection.durability;
+  return 0;
+}</pre>
+          </div>
+          
+        </div>
+      </section>
+    </div>
+    
+    <div class="card">
+      <section class="clone-section">
+        <a name="javascript-clones"></a>
+        <h2>javascript</h2>
+        <div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/scripts/assemble-native-prebuilds.mjs (Line 110:15 - Line 119:8),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/scripts/package-native-prebuild.mjs (Line 90:16 - Line 99:8)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-javascript-1')">Show code</button>
+            </div>
+            <pre id="code-javascript-1" class="code-block">  return value;
+}
+
+function option(name) {
+  const index = process.argv.indexOf(name);
+  return index === -1 ? undefined : process.argv[index + 1];
+}
+
+if (process.argv[1] !== undefined &#38;&#38; fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  try {</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/scripts/assemble-native-prebuilds.mjs (Line 110:15 - Line 119:8),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/scripts/publish-native-prebuilds.mjs (Line 52:23 - Line 61:8)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-javascript-2')">Show code</button>
+            </div>
+            <pre id="code-javascript-2" class="code-block">  return value;
+}
+
+function option(name) {
+  const index = process.argv.indexOf(name);
+  return index === -1 ? undefined : process.argv[index + 1];
+}
+
+if (process.argv[1] !== undefined &#38;&#38; fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  try {</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/scripts/native-prebuild.spec.mjs (Line 250:71 - Line 257:7),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/scripts/native-prebuild.spec.mjs (Line 341:70 - Line 348:5)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-javascript-3')">Show code</button>
+            </div>
+            <pre id="code-javascript-3" class="code-block">    const root = mkdtempSync(join(tmpdir(), &#39;neottia-native-manifest-&#39;));
+    roots.push(root);
+    const input = join(root, &#39;input&#39;);
+    mkdirSync(input);
+    writeFileSync(
+      join(root, &#39;package.json&#39;),
+      `${JSON.stringify({ name: &#39;@neottia/repository-store&#39;, version: &#39;1.2.3&#39; })}\n`,
+    );</pre>
+          </div>
+          
+        </div>
+      </section>
+    </div>
+    
+    <div class="card">
+      <section class="clone-section">
         <a name="typescript-clones"></a>
         <h2>typescript</h2>
         <div>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/claude-code-adapter/src/index.ts (Line 109:66 - Line 115:4),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 140:72 - Line 146:4)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/claude-code-adapter/src/index.ts (Line 1:1 - Line 24:7),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 1:1 - Line 24:7)
             </div>
             <div>
               <button class="toggle-btn" onclick="toggle('code-typescript-1')">Show code</button>
             </div>
-            <pre id="code-typescript-1" class="code-block">  const anchor = request.scope === &#39;project&#39; ? &#39;project&#39; : &#39;home&#39;;
+            <pre id="code-typescript-1" class="code-block">import {
+  PACKAGE_VERSION_PATTERN,
+  cloneFrozen,
+  defineHarnessAdapter,
+  defineHarnessDeclaration,
+  invalidAssetId,
+  invalidContent,
+  nonblank,
+  orderHostFeatures as orderedFeatures,
+  projectSkillFile,
+  projectionFailure,
+  projectionSuccess,
+  renderMarkdown,
+  requireProjectedPath as requirePath,
+  sortRecord,
+  supportedFeature,
+  targetPath,
+  unsupportedFeature,
+  unsupportedFeatureSupport,
+  validLocalMcp,
+  validRemoteMcp,
+  type AgentProjectionRequest,
+  type ExtensionProjectionRequest,
+  type FeatureSupport,</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/claude-code-adapter/src/index.ts (Line 24:22 - Line 45:35),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 23:34 - Line 44:35)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-2')">Show code</button>
+            </div>
+            <pre id="code-typescript-2" class="code-block">  type FeatureSupport,
+  type HarnessAdapter,
+  type HarnessScope,
+  type HostConfigLocator,
+  type HostConfigPlan,
+  type HostConfigRequest,
+  type HostFeature,
+  type HostPackageDeclaration,
+  type LocalMcpDeclaration,
+  type NeottiaRuntimePackageId,
+  type PackageProjectionRequest,
+  type ProjectedFile,
+  type ProjectionDiagnostic,
+  type ProjectionResult,
+  type PromptProjectionRequest,
+  type ReloadNotice,
+  type ReloadRequest,
+  type RemoteMcpDeclaration,
+  type SkillProjectionRequest,
+  type TargetPath,
+  type TargetRequest,
+} from &#39;@neottia/harness-adapter&#39;;</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/claude-code-adapter/src/index.ts (Line 123:66 - Line 129:4),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 140:72 - Line 146:4)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-3')">Show code</button>
+            </div>
+            <pre id="code-typescript-3" class="code-block">  const anchor = request.scope === &#39;project&#39; ? &#39;project&#39; : &#39;home&#39;;
   if (request.feature === &#39;asset.prompt&#39;) {
     return projectionSuccess(targetPath(anchor, [...base, &#39;commands&#39;, `${request.assetId}.md`]));
   }
@@ -195,13 +410,13 @@
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/claude-code-adapter/src/index.ts (Line 150:41 - Line 157:9),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 174:39 - Line 181:9)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/claude-code-adapter/src/index.ts (Line 164:41 - Line 171:9),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 174:39 - Line 181:9)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-2')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-4')">Show code</button>
             </div>
-            <pre id="code-typescript-2" class="code-block">    target: requirePath(claudeCodeTarget({ feature: &#39;asset.prompt&#39;, scope: request.scope, assetId: request.id })),
+            <pre id="code-typescript-4" class="code-block">    target: requirePath(claudeCodeTarget({ feature: &#39;asset.prompt&#39;, scope: request.scope, assetId: request.id })),
     mediaType: &#39;text/markdown&#39; as const,
     content: entries.length === 0 ? request.body : renderMarkdown(entries, request.body),
   });
@@ -213,13 +428,30 @@ function projectClaudeCodeSkill(request: SkillProjectionRequest): ProjectionResu
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.spec.ts (Line 256:35 - Line 266:6),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-adapter/src/index.spec.ts (Line 139:29 - Line 149:6)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/claude-code-adapter/src/index.ts (Line 218:15 - Line 224:46),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 246:12 - Line 252:46)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-3')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-5')">Show code</button>
             </div>
-            <pre id="code-typescript-3" class="code-block">      () =&#62; opencodeHarnessAdapter.reloadNotice({ changedFeatures: [&#39;asset.unknown&#39;] } as never),
+            <pre id="code-typescript-5" class="code-block">  if (runtime === undefined || !PACKAGE_VERSION_PATTERN.test(request.version)) {
+    return projectionFailure([invalidPackage(request.scope)]);
+  }
+  return projectionSuccess({
+    logicalId: request.logicalId,
+    scope: request.scope,
+    source: { ecosystem: &#39;npm&#39; as const, name: runtime.name, version: request.version },</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.spec.ts (Line 274:35 - Line 284:6),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-adapter/src/index.spec.ts (Line 153:29 - Line 163:6)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-6')">Show code</button>
+            </div>
+            <pre id="code-typescript-6" class="code-block">      () =&#62; opencodeHarnessAdapter.reloadNotice({ changedFeatures: [&#39;asset.unknown&#39;] } as never),
     ];
     for (const call of calls) {
       expect(call).not.toThrow();
@@ -234,13 +466,13 @@ function projectClaudeCodeSkill(request: SkillProjectionRequest): ProjectionResu
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 154:84 - Line 159:42),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-adapter/src/index.ts (Line 131:78 - Line 136:42)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 154:84 - Line 159:42),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-adapter/src/index.ts (Line 131:78 - Line 136:42)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-4')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-7')">Show code</button>
             </div>
-            <pre id="code-typescript-4" class="code-block">function projectOpencodePrompt(request: PromptProjectionRequest): ProjectionResult&#60;ProjectedFile&#62; {
+            <pre id="code-typescript-7" class="code-block">function projectOpencodePrompt(request: PromptProjectionRequest): ProjectionResult&#60;ProjectedFile&#62; {
   const diagnostics = contentDiagnostics(&#39;asset.prompt&#39;, request.scope, request.id, request.body);
   const metadata = request.metadata ?? {};
   if (metadata.description !== undefined &#38;&#38; !nonblank(metadata.description))
@@ -250,13 +482,13 @@ function projectClaudeCodeSkill(request: SkillProjectionRequest): ProjectionResu
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 188:34 - Line 194:25),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-adapter/src/index.ts (Line 164:28 - Line 170:25)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 188:34 - Line 194:25),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-adapter/src/index.ts (Line 164:28 - Line 170:25)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-5')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-8')">Show code</button>
             </div>
-            <pre id="code-typescript-5" class="code-block">function projectOpencodeExtension(request: ExtensionProjectionRequest): ProjectionResult&#60;ProjectedFile&#62; {
+            <pre id="code-typescript-8" class="code-block">function projectOpencodeExtension(request: ExtensionProjectionRequest): ProjectionResult&#60;ProjectedFile&#62; {
   const diagnostics = contentDiagnostics(&#39;asset.extension&#39;, request.scope, request.id, request.source);
   if (diagnostics.length &#62; 0) return projectionFailure(diagnostics);
   return projectionSuccess({
@@ -267,13 +499,13 @@ function projectClaudeCodeSkill(request: SkillProjectionRequest): ProjectionResu
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 245:38 - Line 253:16),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-adapter/src/index.ts (Line 183:32 - Line 191:16)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 245:38 - Line 253:16),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-adapter/src/index.ts (Line 183:32 - Line 191:16)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-6')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-9')">Show code</button>
             </div>
-            <pre id="code-typescript-6" class="code-block">  const name = OPENCODE_PACKAGE_NAMES[request.logicalId];
+            <pre id="code-typescript-9" class="code-block">  const name = OPENCODE_PACKAGE_NAMES[request.logicalId];
   if (name === undefined || !PACKAGE_VERSION_PATTERN.test(request.version)) {
     return projectionFailure([invalidPackage(request.scope)]);
   }
@@ -286,13 +518,13 @@ function projectClaudeCodeSkill(request: SkillProjectionRequest): ProjectionResu
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 296:50 - Line 304:12),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-adapter/src/index.ts (Line 206:45 - Line 214:12)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 296:50 - Line 304:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-adapter/src/index.ts (Line 206:45 - Line 214:12)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-7')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-10')">Show code</button>
             </div>
-            <pre id="code-typescript-7" class="code-block">    declaration.activation !== &#39;opencode-plugin&#39; ||
+            <pre id="code-typescript-10" class="code-block">    declaration.activation !== &#39;opencode-plugin&#39; ||
     declaration.source.ecosystem !== &#39;npm&#39; ||
     declaration.source.name !== expectedName ||
     !PACKAGE_VERSION_PATTERN.test(declaration.source.version)
@@ -305,13 +537,13 @@ function projectClaudeCodeSkill(request: SkillProjectionRequest): ProjectionResu
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 328:95 - Line 336:9),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-adapter/src/index.ts (Line 343:65 - Line 351:9)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 328:95 - Line 336:9),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-adapter/src/index.ts (Line 343:65 - Line 351:9)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-8')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-11')">Show code</button>
             </div>
-            <pre id="code-typescript-8" class="code-block">    ...(server.environment === undefined ? {} : { environment: sortRecord(server.environment) }),
+            <pre id="code-typescript-11" class="code-block">    ...(server.environment === undefined ? {} : { environment: sortRecord(server.environment) }),
     ...(server.enabled === undefined ? {} : { enabled: server.enabled }),
     ...(server.timeout === undefined ? {} : { timeout: server.timeout }),
   };
@@ -324,13 +556,13 @@ function planRemoteMcp(scope: HarnessScope, server: RemoteMcpDeclaration): Proje
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 12:27 - Line 20:18),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 12:22 - Line 20:18)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 12:27 - Line 20:18),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 12:22 - Line 20:18)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-9')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-12')">Show code</button>
             </div>
-            <pre id="code-typescript-9" class="code-block">  type OpenCodeToolFactory,
+            <pre id="code-typescript-12" class="code-block">  type OpenCodeToolFactory,
 } from &#39;./index.js&#39;;
 
 const roots: string[] = [];
@@ -343,13 +575,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 13:20 - Line 20:18),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs-mcp/src/server.spec.ts (Line 9:85 - Line 16:18)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 13:20 - Line 20:18),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs-mcp/src/server.spec.ts (Line 9:85 - Line 16:18)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-10')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-13')">Show code</button>
             </div>
-            <pre id="code-typescript-10" class="code-block">} from &#39;./index.js&#39;;
+            <pre id="code-typescript-13" class="code-block">} from &#39;./index.js&#39;;
 
 const roots: string[] = [];
 afterEach(() =&#62; {
@@ -361,13 +593,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 70:70 - Line 75:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 73:70 - Line 78:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 70:70 - Line 75:10),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 73:70 - Line 78:10)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-11')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-14')">Show code</button>
             </div>
-            <pre id="code-typescript-11" class="code-block">  it(&#39;transports retryable repository evidence through OpenCode JSON&#39;, async () =&#62; {
+            <pre id="code-typescript-14" class="code-block">  it(&#39;transports retryable repository evidence through OpenCode JSON&#39;, async () =&#62; {
     const definition = DESIGN_DOCS_TOOLS.find((tool) =&#62; tool.name === &#39;document_id&#39;)!;
     vi.spyOn(definition, &#39;run&#39;).mockRejectedValue(
       new StaleRevisionError(&#39;stale&#39;, { expected: &#39;sha256:old&#39;, actual: &#39;sha256:new&#39; }),
@@ -377,13 +609,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 70:70 - Line 75:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs-mcp/src/server.spec.ts (Line 76:80 - Line 81:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-design-docs/src/opencode-design-docs.spec.ts (Line 70:70 - Line 75:10),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs-mcp/src/server.spec.ts (Line 76:80 - Line 81:10)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-12')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-15')">Show code</button>
             </div>
-            <pre id="code-typescript-12" class="code-block">  it(&#39;transports retryable repository evidence through OpenCode JSON&#39;, async () =&#62; {
+            <pre id="code-typescript-15" class="code-block">  it(&#39;transports retryable repository evidence through OpenCode JSON&#39;, async () =&#62; {
     const definition = DESIGN_DOCS_TOOLS.find((tool) =&#62; tool.name === &#39;document_id&#39;)!;
     vi.spyOn(definition, &#39;run&#39;).mockRejectedValue(
       new StaleRevisionError(&#39;stale&#39;, { expected: &#39;sha256:old&#39;, actual: &#39;sha256:new&#39; }),
@@ -393,13 +625,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-issues/src/opencode-issues.spec.ts (Line 7:46 - Line 13:41),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-issues/src/pi-issues.spec.ts (Line 7:71 - Line 12:41)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-issues/src/opencode-issues.spec.ts (Line 7:46 - Line 13:41),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-issues/src/pi-issues.spec.ts (Line 7:71 - Line 12:41)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-13')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-16')">Show code</button>
             </div>
-            <pre id="code-typescript-13" class="code-block">import { buildIssueTools, createIssuesPlugin } from &#39;./index.js&#39;;
+            <pre id="code-typescript-16" class="code-block">import { buildIssueTools, createIssuesPlugin } from &#39;./index.js&#39;;
 
 const roots: string[] = [];
 afterEach(() =&#62; roots.splice(0).forEach((root) =&#62; rmSync(root, { recursive: true, force: true })));
@@ -410,13 +642,13 @@ function project(): string {
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-issues/src/opencode-issues.spec.ts (Line 7:46 - Line 12:9),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.spec.ts (Line 22:1 - Line 27:9)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-issues/src/opencode-issues.spec.ts (Line 7:46 - Line 12:9),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.spec.ts (Line 22:1 - Line 27:9)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-14')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-17')">Show code</button>
             </div>
-            <pre id="code-typescript-14" class="code-block">import { buildIssueTools, createIssuesPlugin } from &#39;./index.js&#39;;
+            <pre id="code-typescript-17" class="code-block">import { buildIssueTools, createIssuesPlugin } from &#39;./index.js&#39;;
 
 const roots: string[] = [];
 afterEach(() =&#62; roots.splice(0).forEach((root) =&#62; rmSync(root, { recursive: true, force: true })));
@@ -426,13 +658,13 @@ function project(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-memory/src/opencode-memory.spec.ts (Line 6:74 - Line 21:41),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-memory/src/pi-memory.spec.ts (Line 6:73 - Line 20:41)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-memory/src/opencode-memory.spec.ts (Line 6:74 - Line 21:41),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-memory/src/pi-memory.spec.ts (Line 6:73 - Line 20:41)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-15')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-18')">Show code</button>
             </div>
-            <pre id="code-typescript-15" class="code-block">import { buildMemoryTools, NeottiaMemoryPlugin, type OpenCodeToolFactory } from &#39;./index.js&#39;;
+            <pre id="code-typescript-18" class="code-block">import { buildMemoryTools, NeottiaMemoryPlugin, type OpenCodeToolFactory } from &#39;./index.js&#39;;
 
 /**
  * Unit tests: the plugin builds real OpenCode tool definitions and routes
@@ -452,13 +684,13 @@ function fixture(): string {
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-memory/src/opencode-memory.spec.ts (Line 21:59 - Line 27:2),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-memory/src/pi-memory.spec.ts (Line 20:59 - Line 26:2)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-memory/src/opencode-memory.spec.ts (Line 21:59 - Line 27:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-memory/src/pi-memory.spec.ts (Line 20:59 - Line 26:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-16')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-19')">Show code</button>
             </div>
-            <pre id="code-typescript-16" class="code-block">  const cwd = mkdtempSync(join(tmpdir(), &#39;neottia-oc-ext-&#39;));
+            <pre id="code-typescript-19" class="code-block">  const cwd = mkdtempSync(join(tmpdir(), &#39;neottia-oc-ext-&#39;));
   projects.push(cwd);
   const path = join(cwd, &#39;.neottia&#39;, &#39;config.yml&#39;);
   mkdirSync(join(path, &#39;..&#39;), { recursive: true });
@@ -469,13 +701,13 @@ function fixture(): string {
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-searchable/src/index.ts (Line 42:25 - Line 48:18),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/searchable-mcp/src/server.ts (Line 34:8 - Line 40:16)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-searchable/src/index.ts (Line 42:25 - Line 48:18),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/searchable-mcp/src/server.ts (Line 34:8 - Line 40:16)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-17')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-20')">Show code</button>
             </div>
-            <pre id="code-typescript-17" class="code-block">      interactive: false,
+            <pre id="code-typescript-20" class="code-block">      interactive: false,
       ...(options.snapshot ? { snapshot: options.snapshot } : {}),
       ...(options.env ? { env: options.env } : {}),
       ...(options.configOverrides ? { overrides: { modules: { searchable: options.configOverrides } } } : {}),
@@ -486,13 +718,13 @@ function fixture(): string {
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/opencode-searchable/src/opencode-searchable.spec.ts (Line 11:55 - Line 16:4),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-searchable/src/pi-searchable.spec.ts (Line 15:1 - Line 20:4)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/opencode-searchable/src/opencode-searchable.spec.ts (Line 11:55 - Line 16:4),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-searchable/src/pi-searchable.spec.ts (Line 15:1 - Line 20:4)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-18')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-21')">Show code</button>
             </div>
-            <pre id="code-typescript-18" class="code-block">import { buildSearchableTools, createSearchablePlugin } from &#39;./index.js&#39;;
+            <pre id="code-typescript-21" class="code-block">import { buildSearchableTools, createSearchablePlugin } from &#39;./index.js&#39;;
 
 const roots: string[] = [];
 afterEach(() =&#62; roots.splice(0).forEach((root) =&#62; rmSync(root, { recursive: true, force: true })));
@@ -502,13 +734,13 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/index.ts (Line 52:43 - Line 61:68),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-searchable/src/index.ts (Line 57:43 - Line 66:68)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/index.ts (Line 52:43 - Line 61:68),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-searchable/src/index.ts (Line 57:43 - Line 66:68)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-19')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-22')">Show code</button>
             </div>
-            <pre id="code-typescript-19" class="code-block">      parameters: designDocsToolParameters[definition.name],
+            <pre id="code-typescript-22" class="code-block">      parameters: designDocsToolParameters[definition.name],
       async execute(_callId, params, signal, _onUpdate, invocation) {
         const cwd = resolve(invocation.cwd ?? defaultCwd);
         let context = contexts.get(cwd);
@@ -522,13 +754,13 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/index.ts (Line 54:39 - Line 61:68),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-memory/src/index.ts (Line 62:40 - Line 69:68)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/index.ts (Line 54:39 - Line 61:68),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-memory/src/index.ts (Line 62:40 - Line 69:68)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-20')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-23')">Show code</button>
             </div>
-            <pre id="code-typescript-20" class="code-block">        const cwd = resolve(invocation.cwd ?? defaultCwd);
+            <pre id="code-typescript-23" class="code-block">        const cwd = resolve(invocation.cwd ?? defaultCwd);
         let context = contexts.get(cwd);
         if (!context) {
           const snapshot = resolveHostConfigSnapshot({
@@ -540,13 +772,13 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 109:92 - Line 116:34),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 181:84 - Line 188:34)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 109:92 - Line 116:34),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 181:84 - Line 188:34)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-21')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-24')">Show code</button>
             </div>
-            <pre id="code-typescript-21" class="code-block">  it(&#39;lets the invocation that encounters stale state control a concurrent prompt&#39;, async () =&#62; {
+            <pre id="code-typescript-24" class="code-block">  it(&#39;lets the invocation that encounters stale state control a concurrent prompt&#39;, async () =&#62; {
     const { registered, close } = registeredTools();
     const root = fixture(&#39;prompt&#39;);
     const signal = new AbortController().signal;
@@ -558,13 +790,13 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 116:47 - Line 125:38),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 188:47 - Line 197:38)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 116:47 - Line 125:38),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-design-docs/src/pi-design-docs.spec.ts (Line 188:47 - Line 197:38)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-22')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-25')">Show code</button>
             </div>
-            <pre id="code-typescript-22" class="code-block">      .execute(&#39;create&#39;, { title: &#39;Concurrent&#39;, kind: &#39;hld&#39;, body: &#39;needle&#39; }, signal, () =&#62; undefined, invocation);
+            <pre id="code-typescript-25" class="code-block">      .execute(&#39;create&#39;, { title: &#39;Concurrent&#39;, kind: &#39;hld&#39;, body: &#39;needle&#39; }, signal, () =&#62; undefined, invocation);
     await registered
       .get(&#39;document_search&#39;)!
       .execute(&#39;search-1&#39;, { query: &#39;needle&#39; }, signal, () =&#62; undefined, invocation);
@@ -578,13 +810,13 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-memory/src/pi-memory.spec.ts (Line 108:59 - Line 113:44),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/extensions/pi-memory/src/pi-memory.spec.ts (Line 165:79 - Line 170:44)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-memory/src/pi-memory.spec.ts (Line 108:59 - Line 113:44),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/extensions/pi-memory/src/pi-memory.spec.ts (Line 165:79 - Line 170:44)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-23')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-26')">Show code</button>
             </div>
-            <pre id="code-typescript-23" class="code-block">  it(&#39;stores a memory in-process through the tool handler&#39;, async () =&#62; {
+            <pre id="code-typescript-26" class="code-block">  it(&#39;stores a memory in-process through the tool handler&#39;, async () =&#62; {
     const cwd = fixture();
     const { api, registered } = fakePi();
     registerMemoryTools(api, { cwd });
@@ -594,29 +826,46 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/cli/src/catalog.ts (Line 14:5 - Line 19:15),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/cli/src/catalog.ts (Line 20:11 - Line 25:15)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/cli.spec.ts (Line 170:6 - Line 175:4),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/cli.spec.ts (Line 390:97 - Line 395:6)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-24')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-27')">Show code</button>
             </div>
-            <pre id="code-typescript-24" class="code-block">  pi: Object.freeze([
-    { logicalId: &#39;memory&#39;, version: &#39;0.1.1&#39; },
-    { logicalId: &#39;issues&#39;, version: &#39;0.2.0&#39; },
-    { logicalId: &#39;design-docs&#39;, version: &#39;0.2.0&#39; },
-    { logicalId: &#39;searchable&#39;, version: &#39;0.2.0&#39; },
-  ] as const),</pre>
+            <pre id="code-typescript-27" class="code-block">    });
+
+    const doctor = capture();
+    expect(await main([&#39;doctor&#39;, &#39;--project&#39;, root], doctor.output)).toBe(0);
+    expect(doctor.logs.join(&#39;\n&#39;)).toContain(&#39;No missing modules or installs detected.&#39;);
+  }, 30000);</pre>
           </div>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/cli/src/index.ts (Line 86:27 - Line 91:15),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/cli/src/index.ts (Line 161:28 - Line 166:15)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/cli.spec.ts (Line 428:32 - Line 434:19),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/cli.spec.ts (Line 440:80 - Line 446:19)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-25')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-28')">Show code</button>
             </div>
-            <pre id="code-typescript-25" class="code-block">async function initCommand(arguments_: readonly string[], output: CliOutput, env: NodeJS.ProcessEnv): Promise&#60;number&#62; {
+            <pre id="code-typescript-28" class="code-block">    const root = await fixture();
+    const result = capture();
+
+    expect(await main([&#39;doctor&#39;, &#39;--project&#39;, root], result.output)).toBe(2);
+
+    expect(result.logs[0]).toContain(`Repository Store PASS: node ${process.platform}-${process.arch}`);
+    expect(result.errors.join(&#39;\n&#39;)).toContain(&#39;Project configuration is missing. Run neottia init first.&#39;);</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/index.ts (Line 93:27 - Line 98:15),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/index.ts (Line 171:28 - Line 176:15)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-29')">Show code</button>
+            </div>
+            <pre id="code-typescript-29" class="code-block">async function initCommand(arguments_: readonly string[], output: CliOutput, env: NodeJS.ProcessEnv): Promise&#60;number&#62; {
   const { values } = parseArgs({
     args: [...arguments_],
     strict: true,
@@ -626,13 +875,13 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/cli/src/index.ts (Line 183:66 - Line 189:5),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/cli/src/index.ts (Line 285:64 - Line 291:5)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/index.ts (Line 193:66 - Line 199:5),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/index.ts (Line 295:64 - Line 301:5)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-26')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-30')">Show code</button>
             </div>
-            <pre id="code-typescript-26" class="code-block">  const harnesses = selectHarnesses(values.harness, project, env);
+            <pre id="code-typescript-30" class="code-block">  const harnesses = selectHarnesses(values.harness, project, env);
   const override = values.scope === undefined ? undefined : parseScope(values.scope);
   const configuredScopes = new Map(
     resolveConfig(officialConfigRegistry, { cwd: project, env })
@@ -643,13 +892,29 @@ it(&#39;builds every shared tool and forwards OpenCode cancellation&#39;, async 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/config/src/registry.ts (Line 342:14 - Line 351:9),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/config/src/resolver.ts (Line 864:49 - Line 873:9)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/index.ts (Line 355:19 - Line 360:5),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/cli/src/index.ts (Line 498:16 - Line 503:5)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-27')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-31')">Show code</button>
             </div>
-            <pre id="code-typescript-27" class="code-block">  return true;
+            <pre id="code-typescript-31" class="code-block">  const candidates: ReadonlyArray&#60;readonly [NeottiaRuntimePackageId, boolean]&#62; = [
+    [&#39;memory&#39;, snapshot.get(memoryConfigContribution).enabled],
+    [&#39;issues&#39;, snapshot.get(issueConfigContribution).enabled],
+    [&#39;design-docs&#39;, snapshot.get(designDocsConfigContribution).enabled],
+    [&#39;searchable&#39;, snapshot.get(searchableConfigContribution).enabled],
+  ];</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/config/src/registry.ts (Line 342:14 - Line 351:9),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/config/src/resolver.ts (Line 864:49 - Line 873:9)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-32')">Show code</button>
+            </div>
+            <pre id="code-typescript-32" class="code-block">  return true;
 }
 
 /** Exact path equality avoids ambiguous dot-joined key comparisons. */
@@ -663,13 +928,13 @@ function formatPath(path: readonly string[]): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/config/src/registry.ts (Line 342:14 - Line 348:2),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/config.ts (Line 274:33 - Line 280:2)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/config/src/registry.ts (Line 342:14 - Line 348:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/config.ts (Line 274:33 - Line 280:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-28')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-33')">Show code</button>
             </div>
-            <pre id="code-typescript-28" class="code-block">  return true;
+            <pre id="code-typescript-33" class="code-block">  return true;
 }
 
 /** Exact path equality avoids ambiguous dot-joined key comparisons. */
@@ -680,13 +945,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/config/src/registry.ts (Line 342:14 - Line 348:2),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.ts (Line 263:26 - Line 269:2)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/config/src/registry.ts (Line 342:14 - Line 348:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.ts (Line 263:26 - Line 269:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-29')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-34')">Show code</button>
             </div>
-            <pre id="code-typescript-29" class="code-block">  return true;
+            <pre id="code-typescript-34" class="code-block">  return true;
 }
 
 /** Exact path equality avoids ambiguous dot-joined key comparisons. */
@@ -697,13 +962,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/config/src/registry.ts (Line 342:14 - Line 348:2),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/config.ts (Line 337:97 - Line 343:2)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/config/src/registry.ts (Line 342:14 - Line 348:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/config.ts (Line 337:97 - Line 343:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-30')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-35')">Show code</button>
             </div>
-            <pre id="code-typescript-30" class="code-block">  return true;
+            <pre id="code-typescript-35" class="code-block">  return true;
 }
 
 /** Exact path equality avoids ambiguous dot-joined key comparisons. */
@@ -714,13 +979,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs-mcp/src/server.ts (Line 39:3 - Line 45:60),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues-mcp/src/server.ts (Line 31:42 - Line 37:60)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs-mcp/src/server.ts (Line 39:3 - Line 45:60),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues-mcp/src/server.ts (Line 31:42 - Line 37:60)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-31')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-36')">Show code</button>
             </div>
-            <pre id="code-typescript-31" class="code-block">  );
+            <pre id="code-typescript-36" class="code-block">  );
   const effectiveSnapshot = resolveHostConfigSnapshot({
     cwd,
     interactive: false,
@@ -731,13 +996,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/config.spec.ts (Line 191:103 - Line 198:17),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.spec.ts (Line 156:96 - Line 163:17)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/config.spec.ts (Line 191:103 - Line 198:17),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.spec.ts (Line 156:96 - Line 163:17)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-32')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-37')">Show code</button>
             </div>
-            <pre id="code-typescript-32" class="code-block">    ).toThrowError(expect.objectContaining({ category: &#39;configuration&#39;, code: &#39;CONFIG_SCHEMA_INVALID&#39; }));
+            <pre id="code-typescript-37" class="code-block">    ).toThrowError(expect.objectContaining({ category: &#39;configuration&#39;, code: &#39;CONFIG_SCHEMA_INVALID&#39; }));
   });
 
   it(&#39;rejects malformed documents, duplicate shard locations, unknown keys, and unsafe roots&#39;, () =&#62; {
@@ -749,13 +1014,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/config.spec.ts (Line 224:99 - Line 233:77),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/config.spec.ts (Line 257:55 - Line 266:77)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/config.spec.ts (Line 224:99 - Line 233:77),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/config.spec.ts (Line 257:55 - Line 266:77)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-33')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-38')">Show code</button>
             </div>
-            <pre id="code-typescript-33" class="code-block">    const complete = generateConfigJsonSchema(createConfigRegistry([designDocsConfigContribution]));
+            <pre id="code-typescript-38" class="code-block">    const complete = generateConfigJsonSchema(createConfigRegistry([designDocsConfigContribution]));
     const completeProperties = complete[&#39;properties&#39;] as Record&#60;string, Record&#60;string, unknown&#62;&#62;;
     const completeRoot = (
       completeProperties[&#39;modules&#39;][&#39;properties&#39;] as Record&#60;string, Record&#60;string, Record&#60;string, unknown&#62;&#62;&#62;
@@ -769,13 +1034,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/config.spec.ts (Line 360:60 - Line 369:44),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.spec.ts (Line 319:52 - Line 328:44)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/config.spec.ts (Line 360:60 - Line 369:44),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.spec.ts (Line 319:52 - Line 328:44)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-34')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-39')">Show code</button>
             </div>
-            <pre id="code-typescript-34" class="code-block">      expect.objectContaining({ code: &#39;CONFIG_ENV_INVALID&#39; }),
+            <pre id="code-typescript-39" class="code-block">      expect.objectContaining({ code: &#39;CONFIG_ENV_INVALID&#39; }),
     );
   });
 
@@ -789,13 +1054,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/config.ts (Line 247:18 - Line 253:13),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.ts (Line 240:17 - Line 246:13)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/config.ts (Line 247:18 - Line 253:13),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.ts (Line 240:17 - Line 246:13)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-35')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-40')">Show code</button>
             </div>
-            <pre id="code-typescript-35" class="code-block">  const messages = error.diagnostics.map((diagnostic) =&#62; {
+            <pre id="code-typescript-40" class="code-block">  const messages = error.diagnostics.map((diagnostic) =&#62; {
     const path = diagnostic.path === undefined ? &#39;&#39; : ` at ${diagnostic.path.join(&#39;.&#39;)}`;
     const environment = diagnostic.source?.environment === undefined ? &#39;&#39; : ` (${diagnostic.source.environment})`;
     const file = diagnostic.source?.file === undefined ? &#39;&#39; : ` in ${diagnostic.source.file}`;
@@ -806,13 +1071,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/config.ts (Line 258:5 - Line 263:7),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.ts (Line 248:14 - Line 253:7)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/config.ts (Line 258:5 - Line 263:7),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.ts (Line 248:14 - Line 253:7)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-36')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-41')">Show code</button>
             </div>
-            <pre id="code-typescript-36" class="code-block">    {
+            <pre id="code-typescript-41" class="code-block">    {
       diagnostics: error.diagnostics.map((diagnostic) =&#62; ({
         code: diagnostic.code,
         ...(diagnostic.path === undefined ? {} : { path: diagnostic.path.join(&#39;.&#39;) }),
@@ -822,13 +1087,13 @@ function pathsEqual(left: readonly string[], right: readonly string[]): boolean 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/index-sqlite.spec.ts (Line 6:53 - Line 12:24),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/security.spec.ts (Line 6:51 - Line 12:24)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/index-sqlite.spec.ts (Line 6:53 - Line 12:24),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/security.spec.ts (Line 6:51 - Line 12:24)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-37')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-42')">Show code</button>
             </div>
-            <pre id="code-typescript-37" class="code-block">import { designDocsConfigSchema } from &#39;./config.js&#39;;
+            <pre id="code-typescript-42" class="code-block">import { designDocsConfigSchema } from &#39;./config.js&#39;;
 import { DesignDocumentStore } from &#39;./store.js&#39;;
 
 const roots: string[] = [];
@@ -839,13 +1104,13 @@ async function fixture(overrides: Record&#60;string, unknown&#62; = {}, warm = t
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/recovery.spec.ts (Line 18:65 - Line 23:47),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/recovery.spec.ts (Line 34:65 - Line 39:47)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/recovery.spec.ts (Line 18:65 - Line 23:47),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/recovery.spec.ts (Line 34:65 - Line 39:47)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-38')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-43')">Show code</button>
             </div>
-            <pre id="code-typescript-38" class="code-block">    const root = await mkdtemp(join(tmpdir(), &#39;design-recovery-&#39;));
+            <pre id="code-typescript-43" class="code-block">    const root = await mkdtemp(join(tmpdir(), &#39;design-recovery-&#39;));
     roots.push(root);
     const store = await DesignDocumentStore.fromConfig(designDocsConfigSchema.parse({ enabled: true }), root, {
       generateId: () =&#62; id,
@@ -855,13 +1120,13 @@ async function fixture(overrides: Record&#60;string, unknown&#62; = {}, warm = t
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/store.ts (Line 495:66 - Line 502:14),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/store.ts (Line 533:85 - Line 540:14)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/store.ts (Line 495:66 - Line 502:14),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/store.ts (Line 533:85 - Line 540:14)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-39')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-44')">Show code</button>
             </div>
-            <pre id="code-typescript-39" class="code-block">            const decoded = decodeHarnessctlDocument(item.content, this.config.security.limits);
+            <pre id="code-typescript-44" class="code-block">            const decoded = decodeHarnessctlDocument(item.content, this.config.security.limits);
             const existing = catalog.byId
               .get(decoded.metadata.id)
               ?.find((entity) =&#62; entity.decoded.metadata.version === decoded.metadata.version);
@@ -873,13 +1138,13 @@ async function fixture(overrides: Record&#60;string, unknown&#62; = {}, warm = t
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/tools.spec.ts (Line 19:3 - Line 27:2),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/design-docs/src/tools.spec.ts (Line 84:3 - Line 92:2)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/tools.spec.ts (Line 19:3 - Line 27:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/design-docs/src/tools.spec.ts (Line 84:3 - Line 92:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-40')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-45')">Show code</button>
             </div>
-            <pre id="code-typescript-40" class="code-block">  const context: DesignDocsToolContext = {
+            <pre id="code-typescript-45" class="code-block">  const context: DesignDocsToolContext = {
     cwd,
     interactive: false,
     configOverrides: { enabled: true, security: { limits: { max_result_bytes: maxResultBytes } } },
@@ -892,13 +1157,13 @@ async function fixture(overrides: Record&#60;string, unknown&#62; = {}, warm = t
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/distribution/src/immutable.ts (Line 2:8 - Line 12:2),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.ts (Line 1300:1 - Line 1310:2)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/distribution/src/immutable.ts (Line 2:8 - Line 12:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.ts (Line 1401:1 - Line 1411:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-41')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-46')">Show code</button>
             </div>
-            <pre id="code-typescript-41" class="code-block">export function deepFreeze&#60;T&#62;(value: T): T {
+            <pre id="code-typescript-46" class="code-block">export function deepFreeze&#60;T&#62;(value: T): T {
   if (Array.isArray(value)) {
     for (const item of value) deepFreeze(item);
     return Object.freeze(value);
@@ -913,13 +1178,13 @@ async function fixture(overrides: Record&#60;string, unknown&#62; = {}, warm = t
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/distribution/src/inspection.ts (Line 99:29 - Line 105:22),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/distribution/src/inspection.ts (Line 119:100 - Line 124:22)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/distribution/src/inspection.ts (Line 100:29 - Line 106:22),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/distribution/src/inspection.ts (Line 120:100 - Line 125:22)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-42')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-47')">Show code</button>
             </div>
-            <pre id="code-typescript-42" class="code-block">  rejectDuplicateUnits(units);
+            <pre id="code-typescript-47" class="code-block">  rejectDuplicateUnits(units);
   units.sort((left, right) =&#62; compareCodeUnits(receiptEntryKey(left), receiptEntryKey(right)));
 
   return Object.freeze({
@@ -930,13 +1195,13 @@ async function fixture(overrides: Record&#60;string, unknown&#62; = {}, warm = t
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/distribution/src/inspection.ts (Line 224:26 - Line 237:2),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/distribution/src/transaction.ts (Line 287:22 - Line 300:2)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/distribution/src/inspection.ts (Line 225:26 - Line 238:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/distribution/src/transaction.ts (Line 288:22 - Line 301:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-43')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-48')">Show code</button>
             </div>
-            <pre id="code-typescript-43" class="code-block">async function pathExists(path: string): Promise&#60;boolean&#62; {
+            <pre id="code-typescript-48" class="code-block">async function pathExists(path: string): Promise&#60;boolean&#62; {
   try {
     await lstat(path);
     return true;
@@ -954,13 +1219,13 @@ function isMissing(error: unknown): error is NodeJS.ErrnoException {
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/harness-adapter/src/contracts.ts (Line 522:21 - Line 529:9),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/harness-adapter/src/validation.ts (Line 437:18 - Line 444:9)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/harness-adapter/src/contracts.ts (Line 522:21 - Line 529:9),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/harness-adapter/src/validation.ts (Line 437:18 - Line 444:9)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-44')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-49')">Show code</button>
             </div>
-            <pre id="code-typescript-44" class="code-block">function plainRecord(value: unknown): value is Record&#60;string, unknown&#62; {
+            <pre id="code-typescript-49" class="code-block">function plainRecord(value: unknown): value is Record&#60;string, unknown&#62; {
   if (value === null || typeof value !== &#39;object&#39; || Array.isArray(value)) return false;
   const prototype = Object.getPrototypeOf(value);
   return prototype === Object.prototype || prototype === null;
@@ -972,13 +1237,13 @@ function hasOnlyKeys(value: Record&#60;string, unknown&#62;, allowed: readonly s
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues-mcp/src/server.spec.ts (Line 48:63 - Line 55:4),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/searchable-mcp/src/server.spec.ts (Line 66:61 - Line 73:4)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues-mcp/src/server.spec.ts (Line 48:63 - Line 55:4),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/searchable-mcp/src/server.spec.ts (Line 66:61 - Line 73:4)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-45')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-50')">Show code</button>
             </div>
-            <pre id="code-typescript-45" class="code-block">  const invalid = await connected.callTool({ name: &#39;issue_get&#39;, arguments: {} });
+            <pre id="code-typescript-50" class="code-block">  const invalid = await connected.callTool({ name: &#39;issue_get&#39;, arguments: {} });
   expect(invalid.isError).toBe(true);
   expect(JSON.parse(String((invalid.content as Array&#60;{ text: string }&#62;)[0]?.text))).toMatchObject({
     code: &#39;TOOL_INPUT_INVALID&#39;,
@@ -990,13 +1255,13 @@ it(&#39;uses the real design-document resolver by default&#39;, async () =&#62; 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues-mcp/src/server.spec.ts (Line 59:79 - Line 64:79),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues-mcp/src/server.spec.ts (Line 85:46 - Line 90:79)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues-mcp/src/server.spec.ts (Line 59:79 - Line 64:79),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues-mcp/src/server.spec.ts (Line 85:46 - Line 90:79)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-46')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-51')">Show code</button>
             </div>
-            <pre id="code-typescript-46" class="code-block">  const document = await documents.create({ title: &#39;MCP target&#39;, kind: &#39;hld&#39; });
+            <pre id="code-typescript-51" class="code-block">  const document = await documents.create({ title: &#39;MCP target&#39;, kind: &#39;hld&#39; });
   const created = await connected.callTool({ name: &#39;issue_create&#39;, arguments: { type: &#39;task&#39;, title: &#39;Linked&#39; } });
   const issue = created.structuredContent as { id: string; revision: string };
   const linked = await connected.callTool({
@@ -1006,13 +1271,13 @@ it(&#39;uses the real design-document resolver by default&#39;, async () =&#62; 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues-mcp/src/server.ts (Line 64:40 - Line 72:23),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/searchable-mcp/src/server.ts (Line 63:45 - Line 71:23)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues-mcp/src/server.ts (Line 64:40 - Line 72:23),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/searchable-mcp/src/server.ts (Line 63:45 - Line 71:23)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-47')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-52')">Show code</button>
             </div>
-            <pre id="code-typescript-47" class="code-block">      outputSchema: issueToolJsonSchema(definition.name, &#39;output&#39;) as {
+            <pre id="code-typescript-52" class="code-block">      outputSchema: issueToolJsonSchema(definition.name, &#39;output&#39;) as {
         type: &#39;object&#39;;
         properties?: Record&#60;string, object&#62;;
         required?: string[];
@@ -1025,13 +1290,13 @@ it(&#39;uses the real design-document resolver by default&#39;, async () =&#62; 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.spec.ts (Line 30:13 - Line 50:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/config.spec.ts (Line 27:63 - Line 47:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.spec.ts (Line 30:13 - Line 50:10),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/config.spec.ts (Line 27:63 - Line 47:10)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-48')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-53')">Show code</button>
             </div>
-            <pre id="code-typescript-48" class="code-block">  return cwd;
+            <pre id="code-typescript-53" class="code-block">  return cwd;
 }
 
 function writeConfig(cwd: string, config: unknown, file = &#39;.neottia/config.yml&#39;): string {
@@ -1056,13 +1321,13 @@ describe(&#39;Issues configuration contribution&#39;, () =&#62; {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.spec.ts (Line 237:17 - Line 253:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/config.spec.ts (Line 257:61 - Line 273:6)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.spec.ts (Line 237:17 - Line 253:10),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/config.spec.ts (Line 257:61 - Line 273:6)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-49')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-54')">Show code</button>
             </div>
-            <pre id="code-typescript-49" class="code-block">        issues: {
+            <pre id="code-typescript-54" class="code-block">        issues: {
           enabled: true,
           root: &#39;work/issues&#39;,
           prefix: &#39;ticket-&#39;,
@@ -1083,13 +1348,13 @@ describe(&#39;Issues configuration contribution&#39;, () =&#62; {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/store.ts (Line 180:7 - Line 185:16),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/store.ts (Line 398:11 - Line 403:22)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/store.ts (Line 180:7 - Line 185:16),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/store.ts (Line 398:11 - Line 403:22)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-50')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-55')">Show code</button>
             </div>
-            <pre id="code-typescript-50" class="code-block">      let policy = this.config.cache.stale_policy;
+            <pre id="code-typescript-55" class="code-block">      let policy = this.config.cache.stale_policy;
       if (policy === &#39;prompt&#39;) policy = (await this.options.onStaleCache?.()) === false ? &#39;fail&#39; : &#39;rebuild&#39;;
       const handle = await ensureIssueCache(
         await this.cacheRoot(),
@@ -1099,13 +1364,13 @@ describe(&#39;Issues configuration contribution&#39;, () =&#62; {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/store.ts (Line 299:78 - Line 308:8),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/issues/src/store.ts (Line 322:75 - Line 331:8)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/store.ts (Line 299:78 - Line 308:8),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/issues/src/store.ts (Line 322:75 - Line 331:8)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-51')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-56')">Show code</button>
             </div>
-            <pre id="code-typescript-51" class="code-block">        [input.relationship]: [...owner.record[input.relationship], targetId],
+            <pre id="code-typescript-56" class="code-block">        [input.relationship]: [...owner.record[input.relationship], targetId],
         updated_at: new Date().toISOString(),
       };
       const result = await this.publishRecord(root, lease, catalog, ownerId, next, control);
@@ -1119,13 +1384,13 @@ describe(&#39;Issues configuration contribution&#39;, () =&#62; {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/backend/filesystem.ts (Line 180:62 - Line 190:50),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/backend/postgres.ts (Line 262:5 - Line 275:50)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/backend/filesystem.ts (Line 183:62 - Line 193:50),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/backend/postgres.ts (Line 262:5 - Line 275:50)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-52')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-57')">Show code</button>
             </div>
-            <pre id="code-typescript-52" class="code-block">    tombstones.sort((left, right) =&#62; newestFirst(left, right));
+            <pre id="code-typescript-57" class="code-block">    tombstones.sort((left, right) =&#62; newestFirst(left, right));
     const contentHash = createHash(&#39;sha256&#39;).update(digests.sort().join(&#39;\n&#39;)).digest(&#39;hex&#39;);
     return { records, tombstones, activeIds, contentHash };
   }
@@ -1140,13 +1405,13 @@ describe(&#39;Issues configuration contribution&#39;, () =&#62; {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/backend/filesystem.ts (Line 356:67 - Line 373:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/backend/postgres.ts (Line 589:26 - Line 607:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/backend/filesystem.ts (Line 359:67 - Line 376:10),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/backend/postgres.ts (Line 589:26 - Line 607:10)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-53')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-58')">Show code</button>
             </div>
-            <pre id="code-typescript-53" class="code-block">    return `${this.scope.organizationId}--${this.scope.projectId}`;
+            <pre id="code-typescript-58" class="code-block">    return `${this.scope.organizationId}--${this.scope.projectId}`;
   }
 
   /** Builds the canonical file path for a record from its record type. */
@@ -1168,13 +1433,13 @@ describe(&#39;Issues configuration contribution&#39;, () =&#62; {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/backend/record-helpers.ts (Line 107:36 - Line 115:16),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/backend/record-helpers.ts (Line 116:39 - Line 124:16)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/backend/record-helpers.ts (Line 107:36 - Line 115:16),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/backend/record-helpers.ts (Line 116:39 - Line 124:16)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-54')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-59')">Show code</button>
             </div>
-            <pre id="code-typescript-54" class="code-block">  const result = memoryRecordSchema.safeParse(value);
+            <pre id="code-typescript-59" class="code-block">  const result = memoryRecordSchema.safeParse(value);
   if (!result.success) throw new MemoryError(`Invalid ${label}:\n${formatIssues(result.error.issues)}`);
   assertScope(result.data, deps.scope);
   deps.scanner(result.data);
@@ -1187,13 +1452,13 @@ export function validateTombstone(value: unknown, deps: RecordHelperDeps, label 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/index-sqlite.spec.ts (Line 46:5 - Line 51:50),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/index-sqlite.spec.ts (Line 65:5 - Line 70:50)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/index-sqlite.spec.ts (Line 46:5 - Line 51:50),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/index-sqlite.spec.ts (Line 65:5 - Line 70:50)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-55')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-60')">Show code</button>
             </div>
-            <pre id="code-typescript-55" class="code-block">    const close = vi.fn().mockResolvedValue(undefined);
+            <pre id="code-typescript-60" class="code-block">    const close = vi.fn().mockResolvedValue(undefined);
     repositoryStore.openDisposableSqliteCache.mockResolvedValue({
       state: &#39;ready&#39;,
       database: {
@@ -1203,13 +1468,13 @@ export function validateTombstone(value: unknown, deps: RecordHelperDeps, label 
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/memory.spec.ts (Line 27:20 - Line 41:18),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-mcp/src/server.spec.ts (Line 10:71 - Line 23:18)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/memory.spec.ts (Line 27:20 - Line 41:18),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-mcp/src/server.spec.ts (Line 10:71 - Line 23:18)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-56')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-61')">Show code</button>
             </div>
-            <pre id="code-typescript-56" class="code-block">} from &#39;./index.js&#39;;
+            <pre id="code-typescript-61" class="code-block">} from &#39;./index.js&#39;;
 
 /**
  * Adapted from the harnessctl-v2 memory test suite (v1 semantics on the new
@@ -1228,13 +1493,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/memory.spec.ts (Line 789:38 - Line 803:20),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-mcp/src/server.spec.ts (Line 149:58 - Line 164:20)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/memory.spec.ts (Line 804:38 - Line 818:20),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-mcp/src/server.spec.ts (Line 149:58 - Line 164:20)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-57')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-62')">Show code</button>
             </div>
-            <pre id="code-typescript-57" class="code-block">    const destination = storeFor(cwd);
+            <pre id="code-typescript-62" class="code-block">    const destination = storeFor(cwd);
 
     // Hold the repository authority directly, like a competing process would.
     const root = await resolveManagedRoot({
@@ -1253,13 +1518,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/tool-contracts.ts (Line 171:37 - Line 176:33),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/memory-core/src/tool-contracts.ts (Line 180:33 - Line 185:33)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/tool-contracts.ts (Line 171:37 - Line 176:33),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/memory-core/src/tool-contracts.ts (Line 180:33 - Line 185:33)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-58')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-63')">Show code</button>
             </div>
-            <pre id="code-typescript-58" class="code-block">export const validationReportSchema = z
+            <pre id="code-typescript-63" class="code-block">export const validationReportSchema = z
   .object({
     valid: z.boolean(),
     records: z.number().int().nonnegative(),
@@ -1269,13 +1534,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/release/scripts/publish-release.spec.ts (Line 67:97 - Line 86:6),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/release/scripts/publish-release.spec.ts (Line 90:99 - Line 109:6)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/release/scripts/publish-release.spec.ts (Line 67:97 - Line 86:6),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/release/scripts/publish-release.spec.ts (Line 90:99 - Line 109:6)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-59')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-64')">Show code</button>
             </div>
-            <pre id="code-typescript-59" class="code-block">      .mockResolvedValueOnce(new Response(JSON.stringify({ error: &#39;Not found&#39; }), { status: 404 }))
+            <pre id="code-typescript-64" class="code-block">      .mockResolvedValueOnce(new Response(JSON.stringify({ error: &#39;Not found&#39; }), { status: 404 }))
       .mockResolvedValueOnce(Response.json({ name: &#39;@neottia/core&#39;, versions: { &#39;0.1.0&#39;: { version: &#39;0.1.0&#39; } } }));
     const delayImpl = vi.fn(async () =&#62; undefined);
 
@@ -1299,13 +1564,36 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/lease.ts (Line 886:81 - Line 896:12),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/lease.ts (Line 942:99 - Line 952:12)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/lease.ts (Line 401:61 - Line 413:35),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/lease.ts (Line 551:72 - Line 565:35)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-60')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-65')">Show code</button>
             </div>
-            <pre id="code-typescript-60" class="code-block">    if (moved.metadata.token !== token || !sameIdentity(expected.identity, moved.identity)) {
+            <pre id="code-typescript-65" class="code-block">      restoreQuarantinedLease(quarantine, lockPath, expected, {
+        kind: &#39;file&#39;,
+        identity: moved.identity,
+        token: moved.metadata.token,
+      });
+      return false;
+    }
+    rmSync(quarantine);
+    syncDirectory(controlRoot);
+    return true;
+  } catch (error: unknown) {
+    if (hasCode(error, &#39;ENOENT&#39;) || (error instanceof PathSafetyError &#38;&#38; error.code === &#39;IDENTITY_CHANGED&#39;))
+      return exactPathWasReleased(lockPath, controlDirectories, error, false);</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/lease.ts (Line 1102:81 - Line 1112:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/lease.ts (Line 1167:99 - Line 1177:12)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-66')">Show code</button>
+            </div>
+            <pre id="code-typescript-66" class="code-block">    if (moved.metadata.token !== token || !sameIdentity(expected.identity, moved.identity)) {
       restoreQuarantinedLease(quarantine, path, releaseExpectation, {
         kind: &#39;file&#39;,
         identity: moved.identity,
@@ -1320,13 +1608,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 169:62 - Line 175:22),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 242:68 - Line 248:22)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 207:62 - Line 213:22),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 287:68 - Line 293:22)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-61')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-67')">Show code</button>
             </div>
-            <pre id="code-typescript-61" class="code-block">    const path = resolveManagedPath(root, &#39;records/raced.txt&#39;);
+            <pre id="code-typescript-67" class="code-block">    const path = resolveManagedPath(root, &#39;records/raced.txt&#39;);
     const absolute = join(root.managedRoot, path.relativePath);
     await withRepositoryLease(root, async (lease) =&#62; {
       await applyCanonicalBatch(root, lease, [{ kind: &#39;write&#39;, path, bytes: bytes(&#39;original&#39;), expected: &#39;absent&#39; }]);
@@ -1337,13 +1625,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 213:47 - Line 221:6),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 232:8 - Line 240:6)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 251:48 - Line 259:6),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 277:8 - Line 285:6)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-62')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-68')">Show code</button>
             </div>
-            <pre id="code-typescript-62" class="code-block">      setNativePublicationBackendForTests(null);
+            <pre id="code-typescript-68" class="code-block">      setRepositoryPlatformBackendForTests(null);
       await expect(
         applyCanonicalBatch(root, lease, [{ kind: &#39;write&#39;, path, bytes: bytes(&#39;changed&#39;), expected }]),
       ).rejects.toMatchObject({ code: &#39;UNSUPPORTED_RUNTIME&#39; });
@@ -1356,13 +1644,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 491:61 - Line 496:18),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 512:63 - Line 516:95)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 538:117 - Line 543:18),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 560:111 - Line 564:95)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-63')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-69')">Show code</button>
             </div>
-            <pre id="code-typescript-63" class="code-block">      await runCrashWorker(authority, faultEvent, occurrence);
+            <pre id="code-typescript-69" class="code-block">      expect(readFileSync(join(authority, &#39;.transaction-crash-trigger&#39;), &#39;utf8&#39;)).toBe(`${faultEvent}:${occurrence}`);
       await new Promise((resolveDelay) =&#62; setTimeout(resolveDelay, 5));
       const root = await resolveManagedRoot({ authorityRoot: authority, limits: DEFAULT_STORE_LIMITS });
       await withRepositoryLease(root, async () =&#62; undefined, { staleMs: 1 });
@@ -1372,206 +1660,274 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 575:88 - Line 580:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 601:80 - Line 606:10)
-            </div>
-            <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-64')">Show code</button>
-            </div>
-            <pre id="code-typescript-64" class="code-block">  it(&#39;removes only an expected stale release entry when a new owner blocks restoration&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const lockPath = join(control, &#39;authority.lease&#39;);
-    const staleToken = randomBytes(32).toString(&#39;hex&#39;);</pre>
-          </div>
-          
-          <div class="clone-item">
-            <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 575:88 - Line 580:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 624:82 - Line 629:10)
-            </div>
-            <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-65')">Show code</button>
-            </div>
-            <pre id="code-typescript-65" class="code-block">  it(&#39;removes only an expected stale release entry when a new owner blocks restoration&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const lockPath = join(control, &#39;authority.lease&#39;);
-    const staleToken = randomBytes(32).toString(&#39;hex&#39;);</pre>
-          </div>
-          
-          <div class="clone-item">
-            <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 575:88 - Line 580:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 652:79 - Line 657:10)
-            </div>
-            <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-66')">Show code</button>
-            </div>
-            <pre id="code-typescript-66" class="code-block">  it(&#39;removes only an expected stale release entry when a new owner blocks restoration&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const lockPath = join(control, &#39;authority.lease&#39;);
-    const staleToken = randomBytes(32).toString(&#39;hex&#39;);</pre>
-          </div>
-          
-          <div class="clone-item">
-            <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 601:88 - Line 616:7),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 624:90 - Line 639:7)
-            </div>
-            <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-67')">Show code</button>
-            </div>
-            <pre id="code-typescript-67" class="code-block">  it(&#39;restores a verified release identity when the destination remains absent&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const lockPath = join(control, &#39;authority.lease&#39;);
-    const token = randomBytes(32).toString(&#39;hex&#39;);
-    const releasePath = `${lockPath}.release-${token}`;
-    mkdirSync(releasePath);
-    const ownerPath = join(releasePath, &#39;owner.json&#39;);
-    writeOwnerMetadata(ownerPath, control, process.pid, new Date(), token);
-    const expected = {
-      kind: &#39;directory&#39; as const,
-      identity: lstatSync(releasePath),
-      ownerIdentity: lstatSync(ownerPath),
-      token,
-    };</pre>
-          </div>
-          
-          <div class="clone-item">
-            <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 601:88 - Line 616:7),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 652:87 - Line 667:7)
-            </div>
-            <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-68')">Show code</button>
-            </div>
-            <pre id="code-typescript-68" class="code-block">  it(&#39;restores a verified release identity when the destination remains absent&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const lockPath = join(control, &#39;authority.lease&#39;);
-    const token = randomBytes(32).toString(&#39;hex&#39;);
-    const releasePath = `${lockPath}.release-${token}`;
-    mkdirSync(releasePath);
-    const ownerPath = join(releasePath, &#39;owner.json&#39;);
-    writeOwnerMetadata(ownerPath, control, process.pid, new Date(), token);
-    const expected = {
-      kind: &#39;directory&#39; as const,
-      identity: lstatSync(releasePath),
-      ownerIdentity: lstatSync(ownerPath),
-      token,
-    };</pre>
-          </div>
-          
-          <div class="clone-item">
-            <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 632:41 - Line 642:98),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 660:41 - Line 670:98)
-            </div>
-            <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-69')">Show code</button>
-            </div>
-            <pre id="code-typescript-69" class="code-block">    const ownerPath = join(releasePath, &#39;owner.json&#39;);
-    writeOwnerMetadata(ownerPath, control, process.pid, new Date(), token);
-    const expected = {
-      kind: &#39;directory&#39; as const,
-      identity: lstatSync(releasePath),
-      ownerIdentity: lstatSync(ownerPath),
-      token,
-    };
-    renameSync(releasePath, `${releasePath}.displaced`);
-    mkdirSync(releasePath);
-    writeOwnerMetadata(join(releasePath, &#39;owner.json&#39;), control, process.pid, new Date(), token);</pre>
-          </div>
-          
-          <div class="clone-item">
-            <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 882:70 - Line 887:39),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 902:73 - Line 907:39)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 791:87 - Line 797:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 820:79 - Line 826:12)
             </div>
             <div>
               <button class="toggle-btn" onclick="toggle('code-typescript-70')">Show code</button>
             </div>
-            <pre id="code-typescript-70" class="code-block">  it(&#39;retries when a live claim is removed during owner verification&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const claim = join(control, &#39;authority.claim&#39;);
-    writeOwnerMetadata(claim, control, process.pid, new Date());</pre>
+            <pre id="code-typescript-70" class="code-block">    &#39;removes only an expected stale release entry when a new owner blocks restoration&#39;,
+    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const lockPath = join(control, &#39;authority.lease&#39;);
+      const staleToken = randomBytes(32).toString(&#39;hex&#39;);</pre>
           </div>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 914:92 - Line 919:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 954:84 - Line 962:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 791:87 - Line 797:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 846:81 - Line 852:12)
             </div>
             <div>
               <button class="toggle-btn" onclick="toggle('code-typescript-71')">Show code</button>
             </div>
-            <pre id="code-typescript-71" class="code-block">  it(&#39;preserves a fresh live same-token claim substituted after stale-owner verification&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const claim = join(control, &#39;authority.claim&#39;);
-    const token = randomUUID();</pre>
+            <pre id="code-typescript-71" class="code-block">    &#39;removes only an expected stale release entry when a new owner blocks restoration&#39;,
+    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const lockPath = join(control, &#39;authority.lease&#39;);
+      const staleToken = randomBytes(32).toString(&#39;hex&#39;);</pre>
           </div>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 914:92 - Line 919:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 987:74 - Line 992:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 791:87 - Line 797:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 877:78 - Line 883:12)
             </div>
             <div>
               <button class="toggle-btn" onclick="toggle('code-typescript-72')">Show code</button>
             </div>
-            <pre id="code-typescript-72" class="code-block">  it(&#39;preserves a fresh live same-token claim substituted after stale-owner verification&#39;, async () =&#62; {
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const claim = join(control, &#39;authority.claim&#39;);
-    const token = randomUUID();</pre>
+            <pre id="code-typescript-72" class="code-block">    &#39;removes only an expected stale release entry when a new owner blocks restoration&#39;,
+    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const lockPath = join(control, &#39;authority.lease&#39;);
+      const staleToken = randomBytes(32).toString(&#39;hex&#39;);</pre>
           </div>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 954:90 - Line 967:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/repository-store.spec.ts (Line 987:80 - Line 996:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 821:11 - Line 836:9),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 847:11 - Line 862:9)
             </div>
             <div>
               <button class="toggle-btn" onclick="toggle('code-typescript-73')">Show code</button>
             </div>
-            <pre id="code-typescript-73" class="code-block">  it(&#39;treats a claim released during a reclaim read as contention, not tampering&#39;, async () =&#62; {
-    // Deterministic replay of the CI race behind issue #123: the contender&#39;s
-    // bounded claim read holds an open descriptor while the live owner&#39;s
-    // unlink lands, so the descriptor observes nlink zero mid-read.
-    const root = await fixture();
-    await withRepositoryLease(root, async () =&#62; undefined);
-    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
-    const claim = join(control, &#39;authority.claim&#39;);
-    const staging = join(control, `authority.claim.prepare-${randomUUID()}`);
-    writeOwnerMetadata(staging, control, process.pid, new Date());
-    linkSync(staging, claim);
-    rmSync(staging);
-
-    const worker = fileURLToPath(new URL(&#39;./lease-worker.fixture.ts&#39;, import.meta.url));</pre>
+            <pre id="code-typescript-73" class="code-block">    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const lockPath = join(control, &#39;authority.lease&#39;);
+      const token = randomBytes(32).toString(&#39;hex&#39;);
+      const releasePath = `${lockPath}.release-${token}`;
+      mkdirSync(releasePath);
+      const ownerPath = join(releasePath, &#39;owner.json&#39;);
+      writeOwnerMetadata(ownerPath, control, process.pid, new Date(), token);
+      const expected = {
+        kind: &#39;directory&#39; as const,
+        identity: lstatSync(releasePath),
+        ownerIdentity: lstatSync(ownerPath),
+        token,
+      };</pre>
           </div>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/sqlite/cache.spec.ts (Line 56:7 - Line 61:12),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/sqlite/cache.spec.ts (Line 286:11 - Line 291:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 821:11 - Line 836:9),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 878:11 - Line 893:9)
             </div>
             <div>
               <button class="toggle-btn" onclick="toggle('code-typescript-74')">Show code</button>
             </div>
-            <pre id="code-typescript-74" class="code-block">      const rebuilt = await rebuildDisposableSqliteCache(root, lease, specification);
+            <pre id="code-typescript-74" class="code-block">    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const lockPath = join(control, &#39;authority.lease&#39;);
+      const token = randomBytes(32).toString(&#39;hex&#39;);
+      const releasePath = `${lockPath}.release-${token}`;
+      mkdirSync(releasePath);
+      const ownerPath = join(releasePath, &#39;owner.json&#39;);
+      writeOwnerMetadata(ownerPath, control, process.pid, new Date(), token);
+      const expected = {
+        kind: &#39;directory&#39; as const,
+        identity: lstatSync(releasePath),
+        ownerIdentity: lstatSync(ownerPath),
+        token,
+      };</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 855:43 - Line 865:100),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 886:43 - Line 896:100)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-75')">Show code</button>
+            </div>
+            <pre id="code-typescript-75" class="code-block">      const ownerPath = join(releasePath, &#39;owner.json&#39;);
+      writeOwnerMetadata(ownerPath, control, process.pid, new Date(), token);
+      const expected = {
+        kind: &#39;directory&#39; as const,
+        identity: lstatSync(releasePath),
+        ownerIdentity: lstatSync(ownerPath),
+        token,
+      };
+      renameSync(releasePath, `${releasePath}.displaced`);
+      mkdirSync(releasePath);
+      writeOwnerMetadata(join(releasePath, &#39;owner.json&#39;), control, process.pid, new Date(), token);</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1145:64 - Line 1150:15),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1179:75 - Line 1185:12)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-76')">Show code</button>
+            </div>
+            <pre id="code-typescript-76" class="code-block">  it(&#39;reclaims only a stale, conclusively dead same-host owner&#39;, async () =&#62; {
+    const root = await fixture();
+    await withRepositoryLease(root, async () =&#62; undefined);
+    const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+    const lock = writeTestOwner(control, 16_777_215, new Date(0));
+    utimesSync(lock, new Date(0), new Date(0));</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1156:69 - Line 1162:41),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1202:72 - Line 1208:41)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-77')">Show code</button>
+            </div>
+            <pre id="code-typescript-77" class="code-block">    &#39;retries when a live claim is removed during owner verification&#39;,
+    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const claim = join(control, &#39;authority.claim&#39;);
+      writeOwnerMetadata(claim, control, process.pid, new Date());</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1156:69 - Line 1161:54),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1217:89 - Line 1222:54)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-78')">Show code</button>
+            </div>
+            <pre id="code-typescript-78" class="code-block">    &#39;retries when a live claim is removed during owner verification&#39;,
+    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const claim = join(control, &#39;authority.claim&#39;);</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1156:69 - Line 1161:54),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1288:81 - Line 1296:54)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-79')">Show code</button>
+            </div>
+            <pre id="code-typescript-79" class="code-block">    &#39;retries when a live claim is removed during owner verification&#39;,
+    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const claim = join(control, &#39;authority.claim&#39;);</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1156:69 - Line 1161:54),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1324:71 - Line 1329:54)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-80')">Show code</button>
+            </div>
+            <pre id="code-typescript-80" class="code-block">    &#39;retries when a live claim is removed during owner verification&#39;,
+    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const claim = join(control, &#39;authority.claim&#39;);</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1218:5 - Line 1223:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1289:5 - Line 1297:12)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-81')">Show code</button>
+            </div>
+            <pre id="code-typescript-81" class="code-block">    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const claim = join(control, &#39;authority.claim&#39;);
+      const token = randomUUID();</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1218:5 - Line 1223:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1325:5 - Line 1330:12)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-82')">Show code</button>
+            </div>
+            <pre id="code-typescript-82" class="code-block">    async () =&#62; {
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const claim = join(control, &#39;authority.claim&#39;);
+      const token = randomUUID();</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1289:11 - Line 1302:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/repository-store.spec.ts (Line 1325:11 - Line 1334:12)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-83')">Show code</button>
+            </div>
+            <pre id="code-typescript-83" class="code-block">    async () =&#62; {
+      // Deterministic replay of the CI race behind issue #123: the contender&#39;s
+      // bounded claim read holds an open descriptor while the live owner&#39;s
+      // unlink lands, so the descriptor observes nlink zero mid-read.
+      const root = await fixture();
+      await withRepositoryLease(root, async () =&#62; undefined);
+      const control = join(root.authorityRoot, &#39;.neottia&#39;, &#39;repository-store&#39;);
+      const claim = join(control, &#39;authority.claim&#39;);
+      const staging = join(control, `authority.claim.prepare-${randomUUID()}`);
+      writeOwnerMetadata(staging, control, process.pid, new Date());
+      linkSync(staging, claim);
+      rmSync(staging);
+
+      const worker = fileURLToPath(new URL(&#39;./lease-worker.fixture.ts&#39;, import.meta.url));</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/sqlite/cache.spec.ts (Line 57:7 - Line 62:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/sqlite/cache.spec.ts (Line 290:11 - Line 295:10)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-84')">Show code</button>
+            </div>
+            <pre id="code-typescript-84" class="code-block">      const rebuilt = await rebuildDisposableSqliteCache(root, lease, specification);
       await rebuilt.close();
       const opened = await openDisposableSqliteCache(root, lease, specification);
       expect(opened.state).toBe(&#39;ready&#39;);
@@ -1581,13 +1937,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/sqlite/cache.ts (Line 61:27 - Line 67:66),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/sqlite/cache.ts (Line 129:33 - Line 135:66)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/sqlite/cache.ts (Line 62:27 - Line 68:66),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/sqlite/cache.ts (Line 130:33 - Line 136:66)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-75')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-85')">Show code</button>
             </div>
-            <pre id="code-typescript-75" class="code-block">): Promise&#60;CacheOpenResult&#62; {
+            <pre id="code-typescript-85" class="code-block">): Promise&#60;CacheOpenResult&#62; {
   assertLiveLease(root, lease);
   checkControl(options);
   assertCachePath(root, specification.path);
@@ -1598,13 +1954,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/sqlite/cache.ts (Line 339:4 - Line 345:12),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/repository-store/src/sqlite/cache.ts (Line 377:21 - Line 382:9)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/sqlite/cache.ts (Line 340:4 - Line 346:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/repository-store/src/sqlite/cache.ts (Line 378:21 - Line 383:9)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-76')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-86')">Show code</button>
             </div>
-            <pre id="code-typescript-76" class="code-block">  };
+            <pre id="code-typescript-86" class="code-block">  };
   return {
     exec: (sql) =&#62; guarded(() =&#62; database.exec(sql)),
     prepare: (sql) =&#62; guarded(async () =&#62; wrapGuardedStatement(await database.prepare(sql), guarded)),
@@ -1615,13 +1971,13 @@ function fixture(): string {</pre>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.spec.ts (Line 49:2 - Line 55:4),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/role-instructions.spec.ts (Line 20:79 - Line 26:4)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.spec.ts (Line 55:2 - Line 61:4),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/role-instructions.spec.ts (Line 20:79 - Line 26:4)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-77')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-87')">Show code</button>
             </div>
-            <pre id="code-typescript-77" class="code-block">];
+            <pre id="code-typescript-87" class="code-block">];
 const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
   planner: { agent: &#39;current&#39; as const },
   implementer: { agent: &#39;current&#39; as const },
@@ -1632,13 +1988,13 @@ const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.spec.ts (Line 476:12 - Line 489:12),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.spec.ts (Line 542:17 - Line 555:10)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.spec.ts (Line 628:12 - Line 641:12),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.spec.ts (Line 694:17 - Line 707:10)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-78')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-88')">Show code</button>
             </div>
-            <pre id="code-typescript-78" class="code-block">      } as ConfigShardValues;
+            <pre id="code-typescript-88" class="code-block">      } as ConfigShardValues;
       const piInput = createSdlcCompilerInput(snapshot(values), {
         compilerVersion: &#39;0.1.0&#39;,
         harnessId: &#39;pi&#39;,
@@ -1656,13 +2012,13 @@ const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.spec.ts (Line 621:91 - Line 640:25),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.spec.ts (Line 1132:68 - Line 1148:68)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.spec.ts (Line 772:91 - Line 791:25),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.spec.ts (Line 1377:68 - Line 1393:68)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-79')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-89')">Show code</button>
             </div>
-            <pre id="code-typescript-79" class="code-block">  it(&#39;does not require a forge CLI when configured MCP covers every CLI-backed capability&#39;, () =&#62; {
+            <pre id="code-typescript-89" class="code-block">  it(&#39;does not require a forge CLI when configured MCP covers every CLI-backed capability&#39;, () =&#62; {
     const input = createSdlcCompilerInput(
       snapshot({
         &#39;sdlc-issues-capability&#39;: { provider: &#39;github&#39; },
@@ -1686,13 +2042,13 @@ const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.spec.ts (Line 640:25 - Line 648:32),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.spec.ts (Line 679:10 - Line 687:32)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.spec.ts (Line 791:25 - Line 799:32),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.spec.ts (Line 830:10 - Line 838:32)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-80')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-90')">Show code</button>
             </div>
-            <pre id="code-typescript-80" class="code-block">        scope: &#39;project&#39;,
+            <pre id="code-typescript-90" class="code-block">        scope: &#39;project&#39;,
       },
     );
     const commands = compileSdlc(input, piHarnessAdapter).assets.prerequisites.flatMap((prerequisite) =&#62;
@@ -1705,13 +2061,13 @@ const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/compiler.ts (Line 1121:71 - Line 1128:6),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/instructions.ts (Line 147:55 - Line 154:6)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/compiler.ts (Line 1222:71 - Line 1229:6),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/instructions.ts (Line 147:55 - Line 154:6)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-81')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-91')">Show code</button>
             </div>
-            <pre id="code-typescript-81" class="code-block">  const expectedProviders: Readonly&#60;Record&#60;SdlcInstructionPack[&#39;slot&#39;], string&#62;&#62; = Object.freeze({
+            <pre id="code-typescript-91" class="code-block">  const expectedProviders: Readonly&#60;Record&#60;SdlcInstructionPack[&#39;slot&#39;], string&#62;&#62; = Object.freeze({
     issues: context.issues.provider,
     documents: context.documents.provider,
     memory: context.memory.provider,
@@ -1723,13 +2079,13 @@ const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/config.spec.ts (Line 191:11 - Line 206:10),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/sdlc/src/forge-config.spec.ts (Line 84:7 - Line 99:6)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/config.spec.ts (Line 191:11 - Line 206:10),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/sdlc/src/forge-config.spec.ts (Line 84:7 - Line 99:6)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-82')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-92')">Show code</button>
             </div>
-            <pre id="code-typescript-82" class="code-block">          bitbucket: {
+            <pre id="code-typescript-92" class="code-block">          bitbucket: {
             base_url: &#39;https://bitbucket.org/example&#39;,
             credential_environment: &#39;BITBUCKET_TOKEN&#39;,
             mcp: { remote_source_control: service },
@@ -1749,13 +2105,13 @@ const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/searchable-core/src/http.spec.ts (Line 33:7 - Line 38:11),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/searchable-core/src/http.spec.ts (Line 42:98 - Line 47:4)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/searchable-core/src/http.spec.ts (Line 33:7 - Line 38:11),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/searchable-core/src/http.spec.ts (Line 42:98 - Line 47:4)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-83')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-93')">Show code</button>
             </div>
-            <pre id="code-typescript-83" class="code-block">    ]);
+            <pre id="code-typescript-93" class="code-block">    ]);
     const client = new SafeHttpClient(resolver);
     await expect(
       client.request({ url: new URL(&#39;https://example.com&#39;), deadline: Date.now() + 1_000, maximumBytes: 1_024 }),
@@ -1765,29 +2121,48 @@ const REQUIRED_CURRENT_ASSIGNMENTS = Object.freeze({
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/searchable-core/src/migration.spec.ts (Line 100:50 - Line 105:40),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/searchable-core/src/migration.spec.ts (Line 191:26 - Line 196:40)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/searchable-core/src/migration.spec.ts (Line 100:50 - Line 105:30),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/searchable-core/src/migration.spec.ts (Line 191:26 - Line 196:30)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-84')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-94')">Show code</button>
             </div>
-            <pre id="code-typescript-84" class="code-block">  symlinkSync(outside, join(cwd, &#39;.web_stash.db&#39;));
+            <pre id="code-typescript-94" class="code-block">  symlinkSync(outside, join(cwd, &#39;.web_stash.db&#39;));
   const runtime = createSearchableRuntime({ cwd, configOverrides: { enabled: true } });
   try {
     const report = await importLegacySearchableDatabase(runtime.store, { path: &#39;.web_stash.db&#39; });
     expect(report).toMatchObject({ valid: false, planned: 0, imported: 0 });
-    expect(report.errors[0]).toContain(&#39;regular singly-linked file&#39;);</pre>
+    expect(report.errors[0]).toMatch(/regular singly-linked file|changed while it was read/iu);</pre>
           </div>
           
           <div class="clone-item">
             <div class="clone-info">
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/testkit/src/runners.ts (Line 256:29 - Line 262:31),
-              /home/dragosc/Workspace/gh--dragoscirjan/neottia--workspaces/chore-deps-toolchain-upgrades/packages/testkit/src/runners.ts (Line 273:50 - Line 279:31)
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/testkit/src/runners.ts (Line 190:3 - Line 198:2),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/testkit/src/runners.ts (Line 223:89 - Line 231:2)
             </div>
             <div>
-              <button class="toggle-btn" onclick="toggle('code-typescript-85')">Show code</button>
+              <button class="toggle-btn" onclick="toggle('code-typescript-95')">Show code</button>
             </div>
-            <pre id="code-typescript-85" class="code-block">  options: HarnessRunOptions,
+            <pre id="code-typescript-95" class="code-block">  ]);
+  const result = spawnSync(invocation.command, invocation.arguments, {
+    cwd,
+    encoding: &#39;utf8&#39;,
+    timeout: options.timeoutMs ?? 240_000,
+    env,
+  });
+  return { stdout: result.stdout ?? &#39;&#39;, stderr: result.stderr ?? &#39;&#39;, status: result.status };
+}</pre>
+          </div>
+          
+          <div class="clone-item">
+            <div class="clone-info">
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/testkit/src/runners.ts (Line 274:29 - Line 280:31),
+              /home/dragosc/Workspace/gh--dragoscirjan/neottia/packages/testkit/src/runners.ts (Line 291:50 - Line 297:31)
+            </div>
+            <div>
+              <button class="toggle-btn" onclick="toggle('code-typescript-96')">Show code</button>
+            </div>
+            <pre id="code-typescript-96" class="code-block">  options: HarnessRunOptions,
   attempts = 5,
 ): { result: HarnessRunResult; modelId: string } {
   const ids = freeModelFallbackIds().slice(0, attempts);
