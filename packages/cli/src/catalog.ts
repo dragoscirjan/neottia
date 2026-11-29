@@ -18,16 +18,16 @@ export const RUNTIME_PACKAGE_CATALOG: Readonly<Record<string, readonly CatalogEn
     { logicalId: 'searchable', version: '0.2.8' },
   ] as const),
   pi: Object.freeze([
-    { logicalId: 'memory', version: '0.1.1' },
-    { logicalId: 'issues', version: '0.2.0' },
-    { logicalId: 'design-docs', version: '0.2.0' },
-    { logicalId: 'searchable', version: '0.2.0' },
+    { logicalId: 'memory', version: '0.2.5' },
+    { logicalId: 'issues', version: '0.2.4' },
+    { logicalId: 'design-docs', version: '0.2.4' },
+    { logicalId: 'searchable', version: '0.2.9' },
   ] as const),
   opencode: Object.freeze([
-    { logicalId: 'memory', version: '0.1.1' },
-    { logicalId: 'issues', version: '0.2.0' },
-    { logicalId: 'design-docs', version: '0.2.0' },
-    { logicalId: 'searchable', version: '0.2.0' },
+    { logicalId: 'memory', version: '0.2.4' },
+    { logicalId: 'issues', version: '0.2.4' },
+    { logicalId: 'design-docs', version: '0.2.3' },
+    { logicalId: 'searchable', version: '0.2.9' },
   ] as const),
 });
 
