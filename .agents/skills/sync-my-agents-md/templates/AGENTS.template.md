@@ -1,4 +1,5 @@
 <!-- PROJECT_NAME: Verified project name. -->
+
 # Agent instructions for {{PROJECT_NAME}}
 
 <!-- PROJECT_PURPOSE: Supported purpose, users, and scope, with planned work identified separately. -->

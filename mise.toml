@@ -122,9 +122,13 @@ run = "pnpm run docs:preview"
 description = "Format repository files"
 run = "mise run prettier -- --write ."
 
+[tasks."test:formatting"]
+description = "Check formatter language selection and managed asset ownership"
+run = "pnpm exec vitest run --root . scripts/formatting.spec.ts"
+
 [tasks."format:check"]
 description = "Check formatting without modifying files"
-run = "mise run prettier -- --check ."
+run = ["mise run test:formatting", "mise run prettier -- --check ."]
 
 [tasks.lint]
 description = "Lint and fix repository files"
