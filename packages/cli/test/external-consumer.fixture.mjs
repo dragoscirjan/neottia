@@ -54,9 +54,53 @@ const extensionPackages = [
   '@neottia/opencode-design-docs',
   '@neottia/opencode-searchable',
 ];
-for (const packageName of extensionPackages) {
-  const extension = await import(packageName);
-  assert.equal(typeof extension.default, 'function', `${packageName} has no loadable default entry point`);
+const nativeTools = new Map();
+const shutdown = [];
+try {
+  for (const packageName of extensionPackages) {
+    const manifest = JSON.parse(await readFile(join(project, 'node_modules', packageName, 'package.json'), 'utf8'));
+    const declarations = packageName.startsWith('@neottia/pi-') ? piSettings.packages : opencodeSettings.plugin;
+    const exactPackage = `${packageName}@${manifest.version}`;
+    assert.ok(
+      declarations.includes(exactPackage) || declarations.includes(`npm:${exactPackage}`),
+      `Runtime catalog does not select the installed ${exactPackage}`,
+    );
+    const extension = await import(packageName);
+    assert.equal(typeof extension.default, 'function', `${packageName} has no loadable default entry point`);
+    if (packageName === '@neottia/pi-issues' || packageName === '@neottia/pi-design-docs') {
+      await extension.default({
+        registerTool(tool) {
+          assert.equal(nativeTools.has(tool.name), false);
+          nativeTools.set(tool.name, tool);
+        },
+        on(event, handler) {
+          if (event === 'session_shutdown') shutdown.push(handler);
+        },
+      });
+    }
+  }
+
+  const registryManifest = JSON.parse(
+    await readFile(join(project, 'node_modules/@neottia/config-registry/package.json'), 'utf8'),
+  );
+  for (const name of ['issues', 'design-docs', 'memory-core', 'searchable-core', 'sdlc']) {
+    const owner = `@neottia/${name}`;
+    const manifest = JSON.parse(await readFile(join(project, 'node_modules', owner, 'package.json'), 'utf8'));
+    assert.equal(registryManifest.dependencies[owner], manifest.version, `${owner} contribution identity can drift`);
+  }
+
+  // Execute the published native tool entry points, not direct store substitutes.
+  for (const [name, collection] of [
+    ['issue_list', 'issues'],
+    ['document_list', 'documents'],
+  ]) {
+    const tool = nativeTools.get(name);
+    assert.ok(tool, `${name} was not registered by the installed extension`);
+    const result = await tool.execute(name, {}, new AbortController().signal, () => undefined, { cwd: project });
+    assert.deepEqual(JSON.parse(result.content[0].text), { [collection]: [] });
+  }
+} finally {
+  await Promise.all(shutdown.map((close) => close()));
 }
 
 const issues = new IssueStore(loadIssueConfig(project, { env: {} }), project);

@@ -1,4 +1,5 @@
 <!-- PROJECT_NAME: Verified project name. -->
+
 # Contributing to {{PROJECT_NAME}}
 
 ## Contribution workflow

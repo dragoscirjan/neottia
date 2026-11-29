@@ -35,6 +35,14 @@ run = "pnpm run start:debug"
 description = "Run tests in all workspace modules"
 run = "pnpm run test"
 
+[tasks."test:runtime-packages"]
+description = "Check native runtime catalog versions and contribution dependency identity"
+run = "pnpm exec vitest run --root . packages/cli/src/catalog.spec.ts packages/config-registry/src/package.spec.ts extensions/pi-issues/src/pi-issues.spec.ts extensions/pi-design-docs/src/pi-design-docs.spec.ts extensions/opencode-issues/src/opencode-issues.spec.ts extensions/opencode-design-docs/src/opencode-design-docs.spec.ts"
+
+[tasks."test:cli:packed"]
+description = "Exercise installed native tools from locally packed release artifacts"
+run = "node packages/cli/test/packed-external-journey.mjs --mode source"
+
 [tasks."test:harness"]
 description = "Run deterministic harness adapter, runner, and MCP transport contracts"
 run = "pnpm exec vitest run --root . packages/testkit/src/testkit.spec.ts extensions/pi-memory/src/pi-memory.spec.ts extensions/opencode-memory/src/opencode-memory.spec.ts packages/memory-mcp/src/server.spec.ts extensions/pi-searchable/src/pi-searchable.spec.ts extensions/opencode-searchable/src/opencode-searchable.spec.ts packages/searchable-mcp/src/server.spec.ts"
@@ -114,9 +122,13 @@ run = "pnpm run docs:preview"
 description = "Format repository files"
 run = "mise run prettier -- --write ."
 
+[tasks."test:formatting"]
+description = "Check formatter language selection and managed asset ownership"
+run = "pnpm exec vitest run --root . scripts/formatting.spec.ts"
+
 [tasks."format:check"]
 description = "Check formatting without modifying files"
-run = "mise run prettier -- --check ."
+run = ["mise run test:formatting", "mise run prettier -- --check ."]
 
 [tasks.lint]
 description = "Lint and fix repository files"
@@ -204,6 +216,14 @@ run = ["mise run deps:sync:mise", "mise run deps:sync:pnpm"]
 [tasks."deps:sync:mise"]
 description = "Install mise-managed tools"
 run = "mise install --yes"
+
+[tasks."deps:sync:offline"]
+description = "Reconcile cached workspace dependencies without scripts or lockfile changes"
+run = "pnpm install --offline --ignore-scripts --frozen-lockfile"
+
+[tasks."deps:lockfile"]
+description = "Refresh workspace lockfile metadata without downloads or install scripts"
+run = "pnpm install --lockfile-only --offline --ignore-scripts"
 
 [tasks."deps:sync:pnpm"]
 description = "Install Node.js dependencies and Git hooks with pnpm"

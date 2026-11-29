@@ -37,11 +37,11 @@
   },
   "dependencies": {
     "@neottia/config": "workspace:^",
-    "@neottia/design-docs": "workspace:^",
-    "@neottia/issues": "workspace:^",
-    "@neottia/memory-core": "workspace:^",
-    "@neottia/searchable-core": "workspace:^",
-    "@neottia/sdlc": "workspace:^",
+    "@neottia/design-docs": "workspace:*",
+    "@neottia/issues": "workspace:*",
+    "@neottia/memory-core": "workspace:*",
+    "@neottia/searchable-core": "workspace:*",
+    "@neottia/sdlc": "workspace:*",
     "zod": "^4.6.5"
   },
   "devDependencies": {

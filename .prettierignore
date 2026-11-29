@@ -1,7 +1,31 @@
 # Generated files, external metadata, and local state
+# Checksum-managed imports. Owned agent files outside these directories remain checked.
+.agents/ai-assets.lock.json
+.agents/skills/archify/
+.agents/skills/asd-ste100-technical/
+.agents/skills/caveman/
+.agents/skills/cleanup-workspaces/
+.agents/skills/code-review/
+.agents/skills/coding/
+.agents/skills/coding-with-rules/
+.agents/skills/debloat/
+.agents/skills/document-project/
+.agents/skills/excalidraw/
 .agents/skills/grill-me/
 .agents/skills/grilling/
+.agents/skills/init-project/
+.agents/skills/initiative/
+.agents/skills/isolated-workspace/
+.agents/skills/plan-tasks/
+.agents/skills/research/
+.agents/skills/retro/
+.agents/skills/scaffold/
+.agents/skills/specify/
+.agents/skills/systematic-debugging/
+.agents/skills/tdd/
 .agents/skills/unslop/
+.agents/skills/wait-what/
+.gitnexus
 *.lock
 *.log
 *.gyp

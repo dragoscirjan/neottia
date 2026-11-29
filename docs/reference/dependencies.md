@@ -137,11 +137,11 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Classification | Dependency                            | Exact range              |
 | -------------- | ------------------------------------- | ------------------------ |
 | Runtime        | <code>@neottia/config</code>          | <code>workspace:^</code> |
-| Runtime        | <code>@neottia/design-docs</code>     | <code>workspace:^</code> |
-| Runtime        | <code>@neottia/issues</code>          | <code>workspace:^</code> |
-| Runtime        | <code>@neottia/memory-core</code>     | <code>workspace:^</code> |
-| Runtime        | <code>@neottia/sdlc</code>            | <code>workspace:^</code> |
-| Runtime        | <code>@neottia/searchable-core</code> | <code>workspace:^</code> |
+| Runtime        | <code>@neottia/design-docs</code>     | <code>workspace:*</code> |
+| Runtime        | <code>@neottia/issues</code>          | <code>workspace:*</code> |
+| Runtime        | <code>@neottia/memory-core</code>     | <code>workspace:*</code> |
+| Runtime        | <code>@neottia/sdlc</code>            | <code>workspace:*</code> |
+| Runtime        | <code>@neottia/searchable-core</code> | <code>workspace:*</code> |
 | Runtime        | <code>zod</code>                      | <code>^4.6.5</code>      |
 | Development    | <code>@templ-project/tsconfig</code>  | <code>^0.4.2</code>      |
 | Development    | <code>@types/node</code>              | <code>^26.6.4</code>     |
