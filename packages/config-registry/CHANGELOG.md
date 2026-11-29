@@ -1,5 +1,13 @@
 # @neottia/config-registry
 
+## 0.4.2
+
+### Patch Changes
+
+- [#299](https://github.com/dragoscirjan/neottia/pull/299) [`bcc0bb2`](https://github.com/dragoscirjan/neottia/commit/bcc0bb2c42d8302f6dbd95dbc288d31b28d444d2) Thanks [@dragoscirjan](https://github.com/dragoscirjan)! - Select the current Pi and OpenCode runtime packages and pin configuration contribution owners to exact versions. This prevents native tools from requesting a contribution instance that differs from the one registered in their configuration snapshot.
+  
+  Add installed-package checks for exact runtime versions and native Issues and Design Docs tool execution. Fixes [#298](https://github.com/dragoscirjan/neottia/issues/298).
+
 ## 0.4.1
 
 ### Patch Changes
