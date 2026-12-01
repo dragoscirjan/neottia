@@ -30,7 +30,9 @@ next: verify
 
 `phase` is one of the four delivery phases. A run without an earlier checkpoint starts with `phase: plan`. Otherwise a checkpoint never writes a phase an earlier checkpoint does not support. `step` is a short stable identifier for the work item or action. `status` is `completed`, `blocked`, or `needs-approval`. `evidence` lists exact record references with revisions, commit hashes, and check results. `next` stores a delivery or recovery semantic command ID or the next same-phase step as a recommendation, never an invocation. Adopt is standalone and is never a checkpoint transition.
 
-Before plan approval, a resolved Epic can record a planning blocker with `status: blocked`, or an approval wait with `status: needs-approval`. Both use `phase: plan` and `next: plan`. For example:
+Before plan approval, a resolved Epic can record a planning blocker with `status: blocked`, or an approval wait with `status: needs-approval`. Both use `phase: plan` and `next: plan`.
+
+Record completed intermediate planning steps before approval, such as creating a draft design, as append-only evidence comments on the owning Epic instead of completed checkpoints. These comments preserve evidence without defining a recovery phase or step. Blocking or waiting for approval still requires a checkpoint. For example:
 
 ```text
 <!-- neottia-sdlc:checkpoint

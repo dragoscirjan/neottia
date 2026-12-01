@@ -113,6 +113,9 @@ describe.each([
       const installedProtocol = await readFile(resolveTarget(protocol!.target, roots), 'utf8');
       expect(installedProtocol).toContain('A run without an earlier checkpoint starts with `phase: plan`');
       expect(installedProtocol).toContain(
+        'record completed intermediate planning steps as append-only evidence comments',
+      );
+      expect(installedProtocol).toContain(
         'These checkpoints record progress, not approval, and do not make Build ready',
       );
       const adopt = commandAssets.find((asset) => asset.id === 'asset.prompt.neottia-adopt')!;
@@ -162,7 +165,7 @@ it('uses receipt-driven stale-path cleanup when command paths change', async () 
 
 /** Persists initial planning progress without approval or implementation. */
 it.each(['blocked', 'needs-approval'] as const)(
-  'persists a first %s planning checkpoint without approval or stale overwrite',
+  'persists a first %s planning checkpoint after intermediate evidence without approval or stale overwrite',
   async (status) => {
     const roots = await createRoots();
     await writeProjectConfig(roots.project);
@@ -182,6 +185,7 @@ it.each(['blocked', 'needs-approval'] as const)(
     if (!skill || skill.kind !== 'file') throw new Error('The installed operating protocol is missing.');
     const body = await readFile(resolveTarget(skill.target, roots), 'utf8');
     expect(body).toContain('A run without an earlier checkpoint starts with `phase: plan`');
+    expect(body).toContain('record completed intermediate planning steps as append-only evidence comments');
     expect(body).toContain(`status: ${status}`);
     expect(body).toContain('These checkpoints record progress, not approval, and do not make Build ready');
 
@@ -193,16 +197,22 @@ it.each(['blocked', 'needs-approval'] as const)(
       created_by: 'test-operator',
       metadata: { draft: true, plan_approved: false, implementation_approved: false },
     });
-    const progress = checkpoint('plan', 'P-1', status, `issue ${epic.id}@${epic.revision}`, 'plan');
-    const recorded = await issues.comment(epic.id, 'test-planner', progress, epic.revision);
-    expect(recorded.revision).not.toBe(epic.revision);
-    await expect(issues.comment(epic.id, 'test-planner', 'stale replacement', epic.revision)).rejects.toThrow(
+    const evidence = 'Draft design linked by the planner; this completed step does not approve the plan.';
+    const intermediate = await issues.comment(epic.id, 'test-planner', evidence, epic.revision);
+    expect(intermediate.comments).toHaveLength(1);
+    expect(intermediate.comments[0]!.body).toBe(evidence);
+    expect(intermediate.comments[0]!.body).not.toContain('neottia-sdlc:checkpoint');
+    expect(intermediate.metadata).toMatchObject({ plan_approved: false, implementation_approved: false });
+
+    const progress = checkpoint('plan', 'P-1', status, `issue ${epic.id}@${intermediate.revision}`, 'plan');
+    const recorded = await issues.comment(epic.id, 'test-planner', progress, intermediate.revision);
+    expect(recorded.revision).not.toBe(intermediate.revision);
+    await expect(issues.comment(epic.id, 'test-planner', 'stale replacement', intermediate.revision)).rejects.toThrow(
       /Stale issue revision/u,
     );
     const persisted = await issues.get(epic.id);
     expect(persisted.comments).toEqual(recorded.comments);
-    expect(persisted.comments).toHaveLength(1);
-    expect(persisted.comments[0]!.body).toBe(progress);
+    expect(persisted.comments.map((comment) => comment.body)).toEqual([evidence, progress]);
     expect(persisted.status).toBe('open');
     expect(persisted.metadata).toMatchObject({ draft: true, plan_approved: false, implementation_approved: false });
     expect(progress).not.toContain('next: build');

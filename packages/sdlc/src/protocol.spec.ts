@@ -78,6 +78,17 @@ describe('packaged SDLC operating protocol', () => {
     expect(plan).toContain('only after approval is granted');
   });
 
+  it('records completed pre-approval steps as evidence without completing Plan', async () => {
+    const body = await protocolBody();
+    const checkpointSection = body.slice(body.indexOf('\n## Durable checkpoint format\n'), body.indexOf('\n## Plan\n'));
+    expect(checkpointSection).toContain(
+      'record completed intermediate planning steps as append-only evidence comments on the owning Epic instead of completed checkpoints',
+    );
+    expect(checkpointSection).toContain('Blocking or waiting for approval still requires a checkpoint');
+    expect(checkpointSection).not.toContain('Lifecycle progress is durable only through checkpoint comments');
+    expect(checkpointSection).toContain('A `completed` plan checkpoint requires current recorded plan approval');
+  });
+
   it('exempts pre-ownership stops and source-file edits from the strictest rules', async () => {
     const body = await protocolBody();
     expect(body).toContain('returns candidates without a checkpoint');
