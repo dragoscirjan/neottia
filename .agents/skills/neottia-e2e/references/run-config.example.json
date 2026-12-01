@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "harness": "pi",
+  "provider": null,
+  "model": null,
+  "thinkingLevel": null,
+  "limits": {
+    "wallClockSeconds": 300,
+    "toolCalls": 40,
+    "attempts": 1,
+    "repairAttempts": 0,
+    "totalTokens": null,
+    "spendUsd": 2,
+    "spendMode": "monitored"
+  }
+}

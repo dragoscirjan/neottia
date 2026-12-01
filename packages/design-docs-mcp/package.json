@@ -35,12 +35,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.31.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@neottia/config": "workspace:^",
     "@neottia/config-registry": "workspace:^",
     "@neottia/design-docs": "workspace:*",
     "@neottia/issues-design-docs": "workspace:*",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@neottia/repository-store": "workspace:*",
