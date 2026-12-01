@@ -28,7 +28,21 @@ next: verify
 -->
 ```
 
-`phase` is one of the four delivery phases. A run without an earlier checkpoint may write a `plan` checkpoint only after plan approval; otherwise a checkpoint never writes a phase an earlier checkpoint does not support. `step` is a short stable identifier for the work item or action. `status` is `completed`, `blocked`, or `needs-approval`. `evidence` lists exact record references with revisions, commit hashes, and check results. `next` stores a delivery or recovery semantic command ID or the next same-phase step as a recommendation, never an invocation. Adopt is standalone and is never a checkpoint transition.
+`phase` is one of the four delivery phases. A run without an earlier checkpoint starts with `phase: plan`. Otherwise a checkpoint never writes a phase an earlier checkpoint does not support. `step` is a short stable identifier for the work item or action. `status` is `completed`, `blocked`, or `needs-approval`. `evidence` lists exact record references with revisions, commit hashes, and check results. `next` stores a delivery or recovery semantic command ID or the next same-phase step as a recommendation, never an invocation. Adopt is standalone and is never a checkpoint transition.
+
+Before plan approval, a resolved Epic can record a planning blocker with `status: blocked`, or an approval wait with `status: needs-approval`. Both use `phase: plan` and `next: plan`. For example:
+
+```text
+<!-- neottia-sdlc:checkpoint
+phase: plan
+step: P-1
+status: needs-approval
+evidence: issue EPIC-1@rev1; document HLD-1@rev1
+next: plan
+-->
+```
+
+This checkpoint records progress, not approval, and does not make Build ready. A `completed` plan checkpoint requires current recorded plan approval and recommends `next: build`. A progress-only comment never supplies that approval. Before an owning Epic is resolved, return candidates without writing a checkpoint.
 
 Translate checkpoint semantic IDs before presenting commands to the user: `plan` means `/neottia-plan`; `build` means `/neottia-build`; `verify` means `/neottia-verify`; `release` means `/neottia-release`; `continue` means `/neottia-continue`; and `refresh` means `/neottia-refresh`. Adopt remains available as `/neottia-adopt`, but it is not a checkpoint transition.
 
@@ -38,7 +52,7 @@ Rules: checkpoints are append-only, the newest valid checkpoint defines the auth
 
 The skill gives each of the seven public commands its own section with authoritative inputs, a numbered procedure, and stopping outcomes. These commands are `/neottia-plan`, `/neottia-build`, `/neottia-verify`, `/neottia-release`, `/neottia-continue`, `/neottia-refresh`, and `/neottia-adopt`.
 
-- Plan resolves exactly one owning Epic. Ambiguous requests surface at most five candidates and stop for selection. Plan records plan approval as an explicit Epic comment and stops before Build.
+- Plan resolves exactly one owning Epic. Ambiguous requests surface at most five candidates and stop for selection. Without plan approval, Plan records a `needs-approval` checkpoint, presents the draft, and stops. A planning blocker uses a `blocked` checkpoint. Both recommend `next: plan`. After explicit approval, Plan records the approval as an Epic comment and emits a completed checkpoint recommending Build, without starting Build.
 - Build requires current plan approval, selects ready child work owned by the Epic, and implements bounded slices. Scope or ownership drift produces a `blocked` checkpoint and a stop.
 - Verify maps implementation and evidence to every requirement, routes each confirmed distinct defect to exactly one canonical Bug parented to the Epic and back to Build, and routes scope changes to Plan. Release requires a current pass verdict.
 - Release requires the current verify verdict and requests fresh, action-specific approval before every push, pull-request action, tag, publication, remote closure, or deployment. Merge and deployment stay human-authorized by default.
