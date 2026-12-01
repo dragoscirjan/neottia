@@ -1,6 +1,6 @@
 {
   "name": "@neottia/opencode-searchable",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "In-process OpenCode tools for Neottia Searchable",
   "author": "Dragos Cirjan",
   "license": "MIT",
