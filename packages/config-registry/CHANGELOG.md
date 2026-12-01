@@ -1,5 +1,20 @@
 # @neottia/config-registry
 
+## 0.4.3
+
+### Patch Changes
+
+- [#305](https://github.com/dragoscirjan/neottia/pull/305) [`009b3a7`](https://github.com/dragoscirjan/neottia/commit/009b3a75f7d8651b6abad837229c23bc27c45d6b) Thanks [@dragoscirjan](https://github.com/dragoscirjan)! - Require patched MCP SDK and Zod releases in packages that use them. Refresh the workspace lockfile and apply scoped transitive security overrides without disabling the dependency audit.
+  
+  The Effect, TOML, glob, and minimatch overrides protect this workspace. Downstream installations do not inherit the root overrides; their transitive dependency graphs must be checked separately.
+- Updated dependencies [[`009b3a7`](https://github.com/dragoscirjan/neottia/commit/009b3a75f7d8651b6abad837229c23bc27c45d6b)]:
+  - @neottia/config@0.2.1
+  - @neottia/design-docs@0.2.2
+  - @neottia/issues@0.2.2
+  - @neottia/memory-core@0.3.3
+  - @neottia/sdlc@0.6.1
+  - @neottia/searchable-core@0.2.7
+
 ## 0.4.2
 
 ### Patch Changes
