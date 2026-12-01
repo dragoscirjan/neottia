@@ -53,11 +53,40 @@ describe('packaged SDLC operating protocol', () => {
     }
     expect(body).toContain('append-only');
     expect(body).toContain('newest valid checkpoint defines the authoritative phase and step');
-    expect(body).toContain('may write a `plan` checkpoint only after plan approval');
+    expect(body).toContain(
+      'A `completed` plan checkpoint requires current recorded plan approval and recommends `next: build`',
+    );
     expect(body).toContain('Adopt is standalone and is never a checkpoint transition');
     const checkpointSection = body.slice(body.indexOf('\n## Durable checkpoint format\n'), body.indexOf('\n## Plan\n'));
     expect(checkpointSection).not.toContain('`adopt` means `/neottia-adopt`');
     expect(body).toContain('Malformed, incomplete, or out-of-order checkpoints are ignored');
+  });
+
+  it('records initial planning progress without treating it as approval', async () => {
+    const body = await protocolBody();
+    const checkpointSection = body.slice(body.indexOf('\n## Durable checkpoint format\n'), body.indexOf('\n## Plan\n'));
+    expect(checkpointSection).toContain('A run without an earlier checkpoint starts with `phase: plan`');
+    expect(checkpointSection).toContain('an initial planning blocker with `status: blocked`');
+    expect(checkpointSection).toContain('an approval wait with `status: needs-approval`');
+    expect(checkpointSection).toContain('recommend `next: plan`');
+    expect(checkpointSection).toContain('These checkpoints record progress, not approval, and do not make Build ready');
+    expect(checkpointSection).toContain('A progress-only comment never supplies that approval');
+    expect(checkpointSection).not.toContain('may write a `plan` checkpoint only after plan approval');
+    const plan = commandSections(body).plan!;
+    expect(plan).toContain('If plan approval is absent');
+    expect(plan).toContain('present the draft, and stop');
+    expect(plan).toContain('only after approval is granted');
+  });
+
+  it('records completed pre-approval steps as evidence without completing Plan', async () => {
+    const body = await protocolBody();
+    const checkpointSection = body.slice(body.indexOf('\n## Durable checkpoint format\n'), body.indexOf('\n## Plan\n'));
+    expect(checkpointSection).toContain(
+      'record completed intermediate planning steps as append-only evidence comments on the owning Epic instead of completed checkpoints',
+    );
+    expect(checkpointSection).toContain('Blocking or waiting for approval still requires a checkpoint');
+    expect(checkpointSection).not.toContain('Lifecycle progress is durable only through checkpoint comments');
+    expect(checkpointSection).toContain('A `completed` plan checkpoint requires current recorded plan approval');
   });
 
   it('exempts pre-ownership stops and source-file edits from the strictest rules', async () => {

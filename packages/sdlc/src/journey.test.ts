@@ -108,7 +108,16 @@ describe.each([
       expect(
         commandAssets.some((asset) => SDLC_COMMAND_IDS.some((commandId) => asset.id === `asset.prompt.${commandId}`)),
       ).toBe(false);
-      expect(promptAssets.some((asset) => asset.id === 'asset.skill.neottia-sdlc')).toBe(true);
+      const protocol = promptAssets.find((asset) => asset.id === 'asset.skill.neottia-sdlc');
+      expect(protocol).toBeDefined();
+      const installedProtocol = await readFile(resolveTarget(protocol!.target, roots), 'utf8');
+      expect(installedProtocol).toContain('A run without an earlier checkpoint starts with `phase: plan`');
+      expect(installedProtocol).toContain(
+        'record completed intermediate planning steps as append-only evidence comments',
+      );
+      expect(installedProtocol).toContain(
+        'These checkpoints record progress, not approval, and do not make Build ready',
+      );
       const adopt = commandAssets.find((asset) => asset.id === 'asset.prompt.neottia-adopt')!;
       expect(adopt.target.segments).toEqual(adoptTargets[harnessId][scope]);
       expect(await readFile(resolveTarget(adopt.target, roots), 'utf8')).toContain('/neottia-adopt');
@@ -153,6 +162,62 @@ it('uses receipt-driven stale-path cleanup when command paths change', async () 
   expect(existsSync(join(roots.project, '.pi', 'prompts', 'plan.md'))).toBe(false);
   expect(existsSync(join(roots.project, '.pi', 'prompts', 'neottia-plan.md'))).toBe(true);
 });
+
+/** Persists initial planning progress without approval or implementation. */
+it.each(['blocked', 'needs-approval'] as const)(
+  'persists a first %s planning checkpoint after intermediate evidence without approval or stale overwrite',
+  async (status) => {
+    const roots = await createRoots();
+    await writeProjectConfig(roots.project);
+    const input = createSdlcCompilerInput(compilerSnapshot(), {
+      compilerVersion: '0.1.0',
+      harnessId: 'pi',
+      harnessDeclaration: piHarnessAdapter.declaration,
+      scope: 'project',
+      templateLayers: await loadSdlcTemplateLayers({ projectRoot: roots.project }),
+      runtimePackages,
+    });
+    const output = compileSdlc(input, piHarnessAdapter);
+    await applyInstallationPlan(createInstallationPlan(await inspectInstallation(output.assets, roots), 'install'));
+    const skill = output.assets.assets.find(
+      (asset) => asset.kind === 'file' && asset.id === 'asset.skill.neottia-sdlc',
+    );
+    if (!skill || skill.kind !== 'file') throw new Error('The installed operating protocol is missing.');
+    const body = await readFile(resolveTarget(skill.target, roots), 'utf8');
+    expect(body).toContain('A run without an earlier checkpoint starts with `phase: plan`');
+    expect(body).toContain('record completed intermediate planning steps as append-only evidence comments');
+    expect(body).toContain(`status: ${status}`);
+    expect(body).toContain('These checkpoints record progress, not approval, and do not make Build ready');
+
+    const issues = new IssueStore(loadIssueConfig(roots.project, { env: {} }), roots.project);
+    const epic = await issues.create({
+      type: 'epic',
+      title: 'Draft checklist plan awaiting review',
+      body: 'The confirmed outcome is a draft only; implementation is not authorized.',
+      created_by: 'test-operator',
+      metadata: { draft: true, plan_approved: false, implementation_approved: false },
+    });
+    const evidence = 'Draft design linked by the planner; this completed step does not approve the plan.';
+    const intermediate = await issues.comment(epic.id, 'test-planner', evidence, epic.revision);
+    expect(intermediate.comments).toHaveLength(1);
+    expect(intermediate.comments[0]!.body).toBe(evidence);
+    expect(intermediate.comments[0]!.body).not.toContain('neottia-sdlc:checkpoint');
+    expect(intermediate.metadata).toMatchObject({ plan_approved: false, implementation_approved: false });
+
+    const progress = checkpoint('plan', 'P-1', status, `issue ${epic.id}@${intermediate.revision}`, 'plan');
+    const recorded = await issues.comment(epic.id, 'test-planner', progress, intermediate.revision);
+    expect(recorded.revision).not.toBe(intermediate.revision);
+    await expect(issues.comment(epic.id, 'test-planner', 'stale replacement', intermediate.revision)).rejects.toThrow(
+      /Stale issue revision/u,
+    );
+    const persisted = await issues.get(epic.id);
+    expect(persisted.comments).toEqual(recorded.comments);
+    expect(persisted.comments.map((comment) => comment.body)).toEqual([evidence, progress]);
+    expect(persisted.status).toBe('open');
+    expect(persisted.metadata).toMatchObject({ draft: true, plan_approved: false, implementation_approved: false });
+    expect(progress).not.toContain('next: build');
+  },
+);
 
 /** Exercises durable Plan-to-Release evidence with filesystem providers and local Git. */
 it('completes a filesystem and local-Git Plan-to-Release journey under one temporary root', async () => {
@@ -248,18 +313,6 @@ it('completes a filesystem and local-Git Plan-to-Release journey under one tempo
   expect(existsSync(join(roots.project, '.neottia', 'issues'))).toBe(true);
   expect(existsSync(join(roots.project, '.neottia', 'design-docs'))).toBe(true);
 
-  // The operating protocol records durable phase progress as append-only
-  // checkpoint comments on one owning Epic, and stale revisions fail closed.
-  const checkpoint = (phase: string, step: string, status: string, evidence: string, next: string): string =>
-    [
-      '<!-- neottia-sdlc:checkpoint',
-      `phase: ${phase}`,
-      `step: ${step}`,
-      `status: ${status}`,
-      `evidence: ${evidence}`,
-      `next: ${next}`,
-      '-->',
-    ].join('\n');
   const epic = await issues.create({
     type: 'epic',
     title: 'Own the canonical lifecycle journey',
@@ -299,6 +352,19 @@ it('completes a filesystem and local-Git Plan-to-Release journey under one tempo
     /Stale issue revision/u,
   );
 });
+
+/** Formats one append-only lifecycle progress record. */
+function checkpoint(phase: string, step: string, status: string, evidence: string, next: string): string {
+  return [
+    '<!-- neottia-sdlc:checkpoint',
+    `phase: ${phase}`,
+    `step: ${step}`,
+    `status: ${status}`,
+    `evidence: ${evidence}`,
+    `next: ${next}`,
+    '-->',
+  ].join('\n');
+}
 
 /** Creates one isolated install root set. */
 async function createRoots(): Promise<InstallRoots> {

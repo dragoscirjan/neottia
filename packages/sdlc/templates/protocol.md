@@ -15,7 +15,7 @@ Follow this protocol whenever a compiled lifecycle command is running. When this
 
 ## Durable checkpoint format
 
-Lifecycle progress is durable only through checkpoint comments in this exact format, recorded on the owning Epic:
+Checkpoint comments record the authoritative lifecycle phase and step for recovery in this exact format on the owning Epic:
 
     <!-- neottia-sdlc:checkpoint
     phase: plan | build | verify | release
@@ -27,8 +27,10 @@ Lifecycle progress is durable only through checkpoint comments in this exact for
 
 Checkpoint rules:
 
-- Append one checkpoint when a step completes, blocks, or needs approval. Checkpoints are append-only, and the newest valid checkpoint defines the authoritative phase and step.
-- `phase` is one of the four delivery phases. A run without an earlier checkpoint may write a `plan` checkpoint only after plan approval; otherwise never write a phase that an earlier checkpoint does not support.
+- Append one checkpoint when a step completes, blocks, or needs approval. Before plan approval, record completed intermediate planning steps as append-only evidence comments on the owning Epic instead of completed checkpoints. Blocking or waiting for approval still requires a checkpoint. Checkpoints are append-only, and the newest valid checkpoint defines the authoritative phase and step.
+- `phase` is one of the four delivery phases. A run without an earlier checkpoint starts with `phase: plan`. Otherwise never write a phase that an earlier checkpoint does not support.
+- Before plan approval, record an initial planning blocker with `status: blocked` or an approval wait with `status: needs-approval`, and recommend `next: plan`. These checkpoints record progress, not approval, and do not make Build ready.
+- A `completed` plan checkpoint requires current recorded plan approval and recommends `next: build`. A progress-only comment never supplies that approval.
 - `step` is a short stable identifier for the work item or action, such as a child issue ID or a release action.
 - `status` is `completed` for finished steps, `blocked` when work cannot proceed, and `needs-approval` when the next action awaits an approval that has not been given.
 - `evidence` lists exact record references with revisions, commit hashes, and check results. References must let a later command re-read the evidence without searching.
@@ -44,10 +46,10 @@ Authoritative inputs: the user request, tracked work, documents, configuration, 
 2. When no Epic exists, confirm the outcome with the user, then create one Epic and record the request, objectives, requirements, dependencies, risks, and acceptance evidence on it. Multiple independent outcomes become separate Epics only after explicit confirmation. An initiative parent is created only when the user confirms one.
 3. Create or link proportionate design documents through the document authority. Request design approval where the documents require it before treating the design as approved.
 4. Decompose the confirmed scope into executable child issues with bounded scope, required evidence, and a stop condition each. Every child references its owning Epic.
-5. Record plan approval as an explicit Epic comment that names the approver, the approved scope, and the approved children. An Epic without recorded plan approval is not ready for Build.
+5. If plan approval is absent, record a `needs-approval` plan checkpoint with `next: plan`, present the draft, and stop. Record plan approval as an explicit Epic comment only after approval is granted; name the approver, the approved scope, and the approved children. An Epic without recorded plan approval is not ready for Build.
 6. Emit a plan checkpoint with `status: completed`, the approved evidence, and `next: build`. Stop without starting Build.
 
-Stopping outcomes: an approved executable plan; confirmed parent-only scope without an executable Epic; missing approval; or a planning blocker recorded as a `blocked` checkpoint.
+Stopping outcomes: an approved executable plan; confirmed parent-only scope without an executable Epic; missing approval recorded as a `needs-approval` plan checkpoint with `next: plan`; or a planning blocker recorded as a `blocked` plan checkpoint with `next: plan`.
 
 ## Build
 
