@@ -1,5 +1,13 @@
 # @neottia/pi-memory
 
+## 0.2.6
+
+### Patch Changes
+
+- Updated dependencies [[`009b3a7`](https://github.com/dragoscirjan/neottia/commit/009b3a75f7d8651b6abad837229c23bc27c45d6b)]:
+  - @neottia/config-registry@0.4.3
+  - @neottia/memory-core@0.3.3
+
 ## 0.2.5
 
 ### Patch Changes

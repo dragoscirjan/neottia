@@ -1,5 +1,21 @@
 # @neottia/sdlc
 
+## 0.6.1
+
+### Patch Changes
+
+- [#307](https://github.com/dragoscirjan/neottia/pull/307) [`a52acfb`](https://github.com/dragoscirjan/neottia/commit/a52acfb0aa147c53ea46f99fd57b0676902b09d8) Thanks [@dragoscirjan](https://github.com/dragoscirjan)! - Allow initial blocked and approval-waiting plan checkpoints before plan approval. Record completed intermediate planning steps before approval as append-only evidence comments instead of completed checkpoints. Keep progress records separate from approval and require current recorded approval before recommending Build from a completed plan checkpoint.
+
+- [#305](https://github.com/dragoscirjan/neottia/pull/305) [`009b3a7`](https://github.com/dragoscirjan/neottia/commit/009b3a75f7d8651b6abad837229c23bc27c45d6b) Thanks [@dragoscirjan](https://github.com/dragoscirjan)! - Require patched MCP SDK and Zod releases in packages that use them. Refresh the workspace lockfile and apply scoped transitive security overrides without disabling the dependency audit.
+  
+  The Effect, TOML, glob, and minimatch overrides protect this workspace. Downstream installations do not inherit the root overrides; their transitive dependency graphs must be checked separately.
+- Updated dependencies [[`009b3a7`](https://github.com/dragoscirjan/neottia/commit/009b3a75f7d8651b6abad837229c23bc27c45d6b)]:
+  - @neottia/config@0.2.1
+  - @neottia/design-docs@0.2.2
+  - @neottia/issues@0.2.2
+  - @neottia/memory-core@0.3.3
+  - @neottia/searchable-core@0.2.7
+
 ## 0.6.0
 
 ### Minor Changes
