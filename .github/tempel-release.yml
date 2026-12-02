@@ -11,6 +11,7 @@ project:
 versioning:
   update_lockfile: true
   after:
+    - runtime:catalog:generate
     - docs:dependencies:generate
 
 publishing:

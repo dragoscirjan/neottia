@@ -44,15 +44,18 @@
     "lint:check": "eslint .",
     "release:global": "pnpm --filter @neottia/release release:prepare",
     "release:modules": "pnpm run build && changeset publish",
+    "runtime:catalog:check": "node scripts/runtime-package-catalog.mjs",
+    "runtime:catalog:generate": "node scripts/runtime-package-catalog.mjs --write",
     "serve": "vitepress dev docs",
     "start": "pnpm --filter @neottia/core start",
     "start:debug": "pnpm --filter @neottia/core start:debug",
     "test": "node scripts/run-workspace-tests.mjs",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
+    "test:runtime-catalog": "vitest run --root . scripts/runtime-package-catalog.spec.ts packages/cli/src/catalog.spec.ts",
     "typecheck": "pnpm -r run --if-present typecheck",
-    "validate": "pnpm run format:check && pnpm run docs:check && pnpm run lint:check && pnpm run duplicate-check && pnpm run test && pnpm run build && pnpm run config:contracts && pnpm run docs",
-    "version:modules": "changeset version"
+    "validate": "pnpm run format:check && pnpm run runtime:catalog:check && pnpm run docs:check && pnpm run lint:check && pnpm run duplicate-check && pnpm run test:runtime-catalog && pnpm run test && pnpm run build && pnpm run config:contracts && pnpm run docs",
+    "version:modules": "changeset version && pnpm run runtime:catalog:generate && pnpm run docs:dependencies:generate"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.0",

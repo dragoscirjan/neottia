@@ -43,6 +43,10 @@ run = "pnpm exec vitest run --root . packages/cli/src/catalog.spec.ts packages/c
 description = "Exercise installed native tools from locally packed release artifacts"
 run = "node packages/cli/test/packed-external-journey.mjs --mode source"
 
+[tasks."test:runtime-catalog"]
+description = "Check runtime catalog generation and independent packaged-version consistency"
+run = "pnpm run test:runtime-catalog"
+
 [tasks."test:harness"]
 description = "Run deterministic harness adapter, runner, and MCP transport contracts"
 run = "pnpm exec vitest run --root . packages/testkit/src/testkit.spec.ts extensions/pi-memory/src/pi-memory.spec.ts extensions/opencode-memory/src/opencode-memory.spec.ts packages/memory-mcp/src/server.spec.ts extensions/pi-searchable/src/pi-searchable.spec.ts extensions/opencode-searchable/src/opencode-searchable.spec.ts packages/searchable-mcp/src/server.spec.ts"
@@ -165,16 +169,26 @@ run = "pnpm run license-check"
 description = "Check dependencies for known vulnerabilities"
 run = "pnpm run audit"
 
+[tasks."runtime:catalog:check"]
+description = "Check the packaged runtime catalog against local package manifests"
+run = "pnpm run runtime:catalog:check"
+
+[tasks."runtime:catalog:generate"]
+description = "Regenerate exact runtime pins after module versioning"
+run = "pnpm run runtime:catalog:generate"
+
 [tasks.validate]
 description = "Run the complete local validation pipeline"
 run = [
   "mise run format:check",
+  "mise run runtime:catalog:check",
   "mise run clean",
   "mise run build",
   "mise run docs:check",
   "mise run config:contracts",
   "mise run lint:check",
   "mise run duplicate-check",
+  "mise run test:runtime-catalog",
   "mise run test",
   "mise run docs",
 ]
