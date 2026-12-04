@@ -180,7 +180,11 @@ describe('documentation contracts', () => {
       scripts: Record<string, string>;
     };
     expect(config.versioning.update_lockfile).toBe(true);
-    expect(config.versioning.after).toContain('docs:dependencies:generate');
+    expect(config.versioning.after).toEqual(['runtime:catalog:generate', 'docs:dependencies:generate']);
+    expect(manifest.scripts['runtime:catalog:generate']).toBe('node scripts/runtime-package-catalog.mjs --write');
+    expect(manifest.scripts['version:modules']).toBe(
+      'changeset version && pnpm run runtime:catalog:generate && pnpm run docs:dependencies:generate',
+    );
     expect(manifest.scripts['docs:dependencies:generate']).toBe('node scripts/dependency-reference.mjs --write');
   });
 

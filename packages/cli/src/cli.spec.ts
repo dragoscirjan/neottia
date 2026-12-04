@@ -16,6 +16,15 @@ vi.mock('@neottia/config', async (importOriginal) => {
 
 const roots: string[] = [];
 
+/** Reads an independent package manifest for exact MCP installer expectations. */
+async function mcpPackageSpecifier(module: string): Promise<string> {
+  const manifest = JSON.parse(await readFile(new URL(`../../${module}-mcp/package.json`, import.meta.url), 'utf8')) as {
+    name: string;
+    version: string;
+  };
+  return `${manifest.name}@${manifest.version}`;
+}
+
 /** Captures CLI output without changing process streams. */
 function capture(): { output: CliOutput; logs: string[]; errors: string[] } {
   const logs: string[] = [];
@@ -150,22 +159,22 @@ describe('Neottia CLI', () => {
       'neottia-memory': {
         type: 'stdio',
         command: 'npx',
-        args: ['--yes', '--package', '@neottia/memory-mcp@0.3.4', 'memory-mcp'],
+        args: ['--yes', '--package', await mcpPackageSpecifier('memory'), 'memory-mcp'],
       },
       'neottia-issues': {
         type: 'stdio',
         command: 'npx',
-        args: ['--yes', '--package', '@neottia/issues-mcp@0.2.3', 'issues-mcp'],
+        args: ['--yes', '--package', await mcpPackageSpecifier('issues'), 'issues-mcp'],
       },
       'neottia-design-docs': {
         type: 'stdio',
         command: 'npx',
-        args: ['--yes', '--package', '@neottia/design-docs-mcp@0.2.3', 'design-docs-mcp'],
+        args: ['--yes', '--package', await mcpPackageSpecifier('design-docs'), 'design-docs-mcp'],
       },
       'neottia-searchable': {
         type: 'stdio',
         command: 'npx',
-        args: ['--yes', '--package', '@neottia/searchable-mcp@0.2.8', 'searchable-mcp'],
+        args: ['--yes', '--package', await mcpPackageSpecifier('searchable'), 'searchable-mcp'],
       },
     });
 

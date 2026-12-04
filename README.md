@@ -83,9 +83,11 @@ CI handles the rest. When changesets accumulate on `main`, a `CI » Release` job
 You can run the same steps locally:
 
 ```bash
-mise run version:modules   # Apply pending changesets to module versions
+mise run version:modules   # Apply changesets and regenerate runtime pins and dependency references
 mise run release:modules   # Build every module, then publish changed packages
 ```
+
+Both local versioning and the release action regenerate the CLI's exact runtime package catalog after package versions change. Include `@neottia/cli` in the Changeset when runtime pins change, because the catalog ships in the CLI package. `mise run runtime:catalog:check` detects stale pins without changing files. See [runtime package pins](docs/reference/release.md#runtime-package-pins) for generation and validation commands.
 
 A global Neottia release has its own version and exact module bill of materials. Prepare one after publishing its module versions:
 
