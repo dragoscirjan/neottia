@@ -1,5 +1,11 @@
 # @neottia/cli
 
+## 0.9.2
+
+### Patch Changes
+
+- [#310](https://github.com/dragoscirjan/neottia/pull/310) [`9909cb6`](https://github.com/dragoscirjan/neottia/commit/9909cb6b05f16a062696ae14e4bbc81662444741) Thanks [@dragoscirjan](https://github.com/dragoscirjan)! - Synchronize the packaged runtime catalog with the current Pi, OpenCode and Claude Code MCP package versions. Regenerate its exact pins after module versioning and check all twelve entries against independent package manifests.
+
 ## 0.9.1
 
 ### Patch Changes

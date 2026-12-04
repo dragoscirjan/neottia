@@ -866,7 +866,7 @@ importers:
         specifier: workspace:0.3.0
         version: link:../../extensions/claude-code-adapter
       '@neottia/cli':
-        specifier: workspace:0.9.1
+        specifier: workspace:0.9.2
         version: link:../cli
       '@neottia/config':
         specifier: workspace:0.2.1
