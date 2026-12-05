@@ -46,7 +46,11 @@ import {
 } from './internal/fault-injection.js';
 import { lstatSync as identityLstatSync } from './internal/filesystem.js';
 import { getRootState } from './internal/model.js';
-import { isCertifiedRepositoryPlatform, setRepositoryPlatformBackendForTests } from './internal/platform-backend.js';
+import {
+  isCertifiedRepositoryPlatform,
+  requireRepositoryPlatformBackend,
+  setRepositoryPlatformBackendForTests,
+} from './internal/platform-backend.js';
 import {
   assertPreliminaryClaimIdentity,
   assertPreliminaryFileLeaseIdentity,
@@ -709,6 +713,58 @@ describe('repository authority lease', () => {
       }
     },
   );
+
+  it.each([false, true])(
+    'restarts owner verification after a claim identity turnover, new peer=%s',
+    async (newPeer) => {
+      const root = await fixture();
+      await withRepositoryLease(root, async () => undefined);
+      setRepositoryPlatformBackendForTests({ ...requireRepositoryPlatformBackend(), leaseArtifact: 'file' });
+      const control = join(root.authorityRoot, '.neottia', 'repository-store');
+      const lock = join(control, 'authority.lease');
+      const oldToken = randomBytes(32).toString('hex');
+      const oldPeer = `${lock}.prepare-${oldToken}`;
+      writeOwnerMetadata(lock, control, 16_777_215, new Date(0), oldToken);
+      linkSync(lock, oldPeer);
+      const oldBytes = readFileSync(oldPeer, 'utf8');
+      let replaced = false;
+      setFilesystemFaultInjectorForTests((event, target) => {
+        if (event !== 'lease-owner-peer-observed' || target !== lock || replaced) return;
+        replaced = true;
+        // Keep the old peer alive so inode reuse cannot obscure the distinct identities.
+        rmSync(lock);
+        const token = randomBytes(32).toString('hex');
+        writeOwnerMetadata(lock, control, 16_777_215, new Date(0), token);
+        if (newPeer) linkSync(lock, `${lock}.prepare-${token}`);
+        utimesSync(lock, new Date(0), new Date(0));
+      });
+      await expect(withRepositoryLease(root, async () => 'verified-fresh-owner', { staleMs: 1 })).resolves.toBe(
+        'verified-fresh-owner',
+      );
+      expect(replaced).toBe(true);
+      expect(existsSync(lock)).toBe(false);
+      expect(readFileSync(oldPeer, 'utf8')).toBe(oldBytes);
+    },
+  );
+
+  it('still rejects a stable file-lease token mismatch without removing either link', async () => {
+    const root = await fixture();
+    await withRepositoryLease(root, async () => undefined);
+    setRepositoryPlatformBackendForTests({ ...requireRepositoryPlatformBackend(), leaseArtifact: 'file' });
+    const control = join(root.authorityRoot, '.neottia', 'repository-store');
+    const lock = join(control, 'authority.lease');
+    const token = randomBytes(32).toString('hex');
+    writeOwnerMetadata(lock, control, 16_777_215, new Date(0), token);
+    const hostilePeer = `${lock}.prepare-${randomBytes(32).toString('hex')}`;
+    linkSync(lock, hostilePeer);
+    const original = readFileSync(lock, 'utf8');
+    await expect(withRepositoryLease(root, async () => expect.unreachable(), { staleMs: 1 })).rejects.toMatchObject({
+      category: 'path_safety',
+      code: 'PATH_INVALID',
+    });
+    expect(readFileSync(lock, 'utf8')).toBe(original);
+    expect(readFileSync(hostilePeer, 'utf8')).toBe(original);
+  });
 
   it('uses a regular-file authority lease when directory no-replace moves are unavailable', async () => {
     const root = await fixture();

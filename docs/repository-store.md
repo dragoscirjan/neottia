@@ -90,6 +90,8 @@ await withRepositoryLease(root, async (lease) => {
 
 `withRepositoryLease` serializes all domains under one authority. Options and `OperationControl` support abort signals, absolute deadlines, and acquisition waits. Independent same-process calls queue in order; nested acquisition in one active call chain fails.
 
+If a claim's captured identity differs from the file read for its owner metadata, acquisition verifies fresh state instead of combining observations from different claims. A stable token or staging-link mismatch still fails closed; no unrelated claim is removed.
+
 Use an abort signal and absolute epoch deadline for bounded lease work. Recovery runs before the callback; an explicit pass returns the evidence arrays:
 
 ```ts
