@@ -14,8 +14,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const temporary = [];
 afterEach(async () => Promise.all(temporary.splice(0).map((path) => rm(path, { recursive: true, force: true }))));
 
+function fixtureParent(platform, environment, temporaryDirectory) {
+  // MSBuild still limits intermediate paths; use the runner's shorter Windows temp root when available.
+  return platform === 'win32' && environment.RUNNER_TEMP ? environment.RUNNER_TEMP : temporaryDirectory;
+}
+
 async function fixture() {
-  const path = await mkdtemp(join(tmpdir(), 'neottia-native-tools-'));
+  const path = await mkdtemp(join(fixtureParent(process.platform, process.env, tmpdir()), 'nt-'));
   temporary.push(path);
   return path;
 }
@@ -23,6 +28,16 @@ async function fixture() {
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 describe('packaged native source-build tool', () => {
+  it.each([
+    ['win32', { RUNNER_TEMP: 'D:\\a\\_temp' }, 'C:\\Users\\runneradmin\\AppData\\Local\\Temp', 'D:\\a\\_temp'],
+    ['win32', {}, 'C:\\local-temp', 'C:\\local-temp'],
+    ['freebsd', { RUNNER_TEMP: '/host-only/temp' }, '/tmp', '/tmp'],
+  ])(
+    'selects the fixture parent without changing package layout, platform=%s, env=%j',
+    (platform, env, fallback, expected) => {
+      assert.equal(fixtureParent(platform, env, fallback), expected);
+    },
+  );
   it.each(['install-native.mjs', 'build-native.mjs'])('runs the CLI through an owned path alias, %s', async (name) => {
     const path = await fixture();
     const real = join(path, 'package');
@@ -138,7 +153,7 @@ describe('packaged native source-build tool', () => {
       await execute('pnpm', ['pack', '--pack-destination', packed], { cwd: root });
       const archive = (await readdir(packed)).find((name) => name.endsWith('.tgz'));
       assert.ok(archive);
-      const consumer = join(path, 'consumer');
+      const consumer = join(path, 'c');
       await mkdir(consumer);
       await writeFile(
         join(consumer, 'package.json'),
