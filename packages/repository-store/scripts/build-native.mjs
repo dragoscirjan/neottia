@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isCertifiedTuple, unsupportedNativePlatformMessage, writeIntegrityReceipt } from './native-prebuild.mjs';
 
@@ -28,7 +28,7 @@ export function buildNativeFromSource({
   return writeIntegrityReceipt(root, 'source-build');
 }
 
-if (process.argv[1] !== undefined && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (import.meta.main) {
   try {
     const builder = join(packageRoot, 'scripts', 'build-native-tools.mjs');
     if (isCertifiedTuple(process.platform, process.arch) && existsSync(builder)) {

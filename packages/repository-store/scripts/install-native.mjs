@@ -1,4 +1,4 @@
-import { dirname, resolve } from 'node:path';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildNativeFromSource } from './build-native.mjs';
 import {
@@ -144,7 +144,7 @@ function joinUrl(baseUrl, name) {
   return `${baseUrl.replace(/\/$/, '')}/${encodeURIComponent(name)}`;
 }
 
-if (process.argv[1] !== undefined && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+if (import.meta.main) {
   try {
     await installNative();
   } catch (error) {

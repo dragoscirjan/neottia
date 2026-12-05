@@ -27,7 +27,7 @@ The default Issues and Design Docs modules use exact `@neottia/issues-mcp` and `
 
 ## Installation
 
-Install Node.js 22.22.2 or newer in the 22.x release line, pnpm 10 or newer, and ensure `npx` is on `PATH`. Run the following commands from the target repository root, or pass `--project DIR`:
+Install a [supported Node.js version](../get-started/requirements.md), pnpm 10 or newer, and ensure `npx` is on `PATH`. Run the following commands from the target repository root, or pass `--project DIR`:
 
 ```sh
 pnpm add --global @neottia/cli

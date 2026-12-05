@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { afterEach, describe, it } from 'vitest';
 
@@ -23,6 +23,34 @@ async function fixture() {
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 describe('packaged native source-build tool', () => {
+  it.each(['install-native.mjs', 'build-native.mjs'])('runs the CLI through an owned path alias, %s', async (name) => {
+    const path = await fixture();
+    const real = join(path, 'package');
+    const scripts = join(real, 'scripts');
+    await mkdir(scripts, { recursive: true });
+    for (const file of ['install-native.mjs', 'build-native.mjs', 'native-prebuild.mjs'])
+      await cp(join(root, 'scripts', file), join(scripts, file));
+    const alias = join(path, 'alias');
+    await symlink(real, alias, 'junction');
+    const entry = join(alias, 'scripts', name);
+    const env = { ...process.env, NEOTTIA_REPOSITORY_STORE_FORCE_SOURCE_BUILD: '1' };
+    const imported = await execute(
+      process.execPath,
+      [
+        '--input-type=module',
+        '--eval',
+        `await import(${JSON.stringify(pathToFileURL(entry).href)}); console.log('import-only');`,
+      ],
+      { cwd: path, env },
+    );
+    assert.equal(imported.stdout.trim(), 'import-only');
+    assert.equal(imported.stderr, '');
+    // Missing tool is intentional: verify actual CLI dispatch without a compiler or network.
+    const operation = execute(process.execPath, [entry], { cwd: path, env });
+    if (name === 'build-native.mjs')
+      await assert.rejects(operation, (error) => /packaged native source-build tool is missing/u.test(error.stderr));
+    else assert.match((await operation).stderr, /packaged native source-build tool is missing/u);
+  });
   it.each([false, true])('extracts fresh streamed headers and verifies checksums, corrupt=%s', async (corrupt) => {
     const path = await fixture();
     const tool = join(path, 'tool');

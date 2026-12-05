@@ -72,6 +72,7 @@ await writeFile(
 );
 for (const [name, source] of [
   ['skills', join(skillsRoot, 'LICENSE')],
+  ['skills-third-party', join(skillsRoot, 'ThirdPartyNoticeText.txt')],
   ['tar', join(tarRoot, 'LICENSE.md')],
   ['yaml', join(dirname(yamlManifestPath), 'LICENSE')],
 ]) {

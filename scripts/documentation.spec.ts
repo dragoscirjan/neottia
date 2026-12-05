@@ -232,6 +232,15 @@ describe('documentation contracts', () => {
     );
   });
 
+  it('links installation prerequisites to the complete supported Node range', () => {
+    expect(readFileSync(join(root, 'docs/get-started/index.md'), 'utf8')).toContain(
+      '[supported Node.js version](./requirements.md)',
+    );
+    expect(readFileSync(join(root, 'docs/harnesses/claude-code.md'), 'utf8')).toContain(
+      '[supported Node.js version](../get-started/requirements.md)',
+    );
+  });
+
   it('aligns the supported Node release lines for every storage-backed runtime consumer', () => {
     const expected = '^22.22.2 || ^24.15.0 || >=26.0.0';
     const manifests = workspaceManifests().map(

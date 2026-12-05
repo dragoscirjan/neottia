@@ -1,8 +1,9 @@
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
@@ -142,6 +143,36 @@ describe('bundled external skills', () => {
     }
   });
 
+  it('preserves the complete upstream third-party notices verbatim', async () => {
+    const require = createRequire(import.meta.url);
+    const upstream = join(dirname(require.resolve('skills/package.json')), 'ThirdPartyNoticeText.txt');
+    const notice = await readFile(upstream, 'utf8');
+    expect(await readFile(join(packageRoot, 'dist/vendor/skills/licenses/skills-third-party.txt'), 'utf8')).toBe(
+      notice,
+    );
+    for (const name of ['@clack/prompts', 'picocolors', 'simple-git', 'xdg-basedir', 'yaml'])
+      expect(notice).toContain(`Package: ${name}@`);
+  });
+
+  it('fails the bundle build when the upstream third-party notice is missing', async () => {
+    const require = createRequire(import.meta.url);
+    const source = dirname(require.resolve('skills/package.json'));
+    const sourceRequire = createRequire(join(source, 'package.json'));
+    const root = await temporary();
+    const modules = join(root, 'node_modules');
+    await mkdir(modules);
+    await mkdir(join(root, 'scripts'));
+    await cp(source, join(modules, 'skills'), { recursive: true });
+    await rm(join(modules, 'skills', 'ThirdPartyNoticeText.txt'));
+    for (const name of ['esbuild', 'tar', 'yaml']) {
+      const resolver = name === 'esbuild' ? require : sourceRequire;
+      await symlink(dirname(resolver.resolve(`${name}/package.json`)), join(modules, name), 'junction');
+    }
+    const script = join(root, 'scripts/build-skills.mjs');
+    await cp(join(packageRoot, 'scripts/build-skills.mjs'), script);
+    await expect(execute(process.execPath, [script], { cwd: root })).rejects.toThrow(/ThirdPartyNoticeText\.txt/u);
+  });
+
   it.each([false, true])('extracts a real archive without runtime skills/tar packages, PAX=%s', async (pax) => {
     const root = await temporary();
     const entry = await isolatedBundle(root);
@@ -248,7 +279,12 @@ describe('bundled external skills', () => {
       const audited = await execute('pnpm', ['audit', '--prod', '--audit-level=moderate', '--json'], { cwd: consumer });
       const audit = JSON.parse(audited.stdout) as { metadata: { vulnerabilities: Record<string, number> } };
       expect(Object.values(audit.metadata.vulnerabilities).every((count) => count === 0)).toBe(true);
-      const entry = join(consumer, 'node_modules/@neottia/distribution/dist/index.js');
+      const installed = join(consumer, 'node_modules/@neottia/distribution');
+      const require = createRequire(import.meta.url);
+      expect(await readFile(join(installed, 'dist/vendor/skills/licenses/skills-third-party.txt'), 'utf8')).toBe(
+        await readFile(join(dirname(require.resolve('skills/package.json')), 'ThirdPartyNoticeText.txt'), 'utf8'),
+      );
+      const entry = join(installed, 'dist/index.js');
       const result = await stage(root, entry, archive([{ path: 'demo/SKILL.md', content: skill }]));
       expect(result).toMatchObject({ ok: true, assets: [{ content: skill }] });
     },
