@@ -80,7 +80,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                           |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/cli/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/cli/package.json) |
-| Version               | <code>0.9.1</code>                                                                                                    |
+| Version               | <code>0.10.0</code>                                                                                                   |
 | Private field         | <code>Not declared</code>                                                                                             |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                |
 | Platform declarations | None                                                                                                                  |
@@ -129,7 +129,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                   |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/config-registry/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/config-registry/package.json) |
-| Version               | <code>0.4.3</code>                                                                                                                            |
+| Version               | <code>0.5.0</code>                                                                                                                            |
 | Private field         | <code>Not declared</code>                                                                                                                     |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                        |
 | Platform declarations | None                                                                                                                                          |
@@ -174,7 +174,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                           |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/design-docs/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/design-docs/package.json) |
-| Version               | <code>0.2.2</code>                                                                                                                    |
+| Version               | <code>0.3.0</code>                                                                                                                    |
 | Private field         | <code>Not declared</code>                                                                                                             |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                |
 | Platform declarations | None                                                                                                                                  |
@@ -197,7 +197,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                   |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/design-docs-mcp/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/design-docs-mcp/package.json) |
-| Version               | <code>0.2.4</code>                                                                                                                            |
+| Version               | <code>0.3.0</code>                                                                                                                            |
 | Private field         | <code>Not declared</code>                                                                                                                     |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                        |
 | Platform declarations | None                                                                                                                                          |
@@ -221,7 +221,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                             |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/distribution/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/distribution/package.json) |
-| Version               | <code>0.2.1</code>                                                                                                                      |
+| Version               | <code>0.2.2</code>                                                                                                                      |
 | Private field         | <code>Not declared</code>                                                                                                               |
 | Engines               | <code>node</code> <code>&gt;=22.20.0</code>                                                                                             |
 | Platform declarations | None                                                                                                                                    |
@@ -259,7 +259,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                 |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/issues/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/issues/package.json) |
-| Version               | <code>0.2.2</code>                                                                                                          |
+| Version               | <code>0.3.0</code>                                                                                                          |
 | Private field         | <code>Not declared</code>                                                                                                   |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                      |
 | Platform declarations | None                                                                                                                        |
@@ -280,7 +280,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                         |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/issues-design-docs/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/issues-design-docs/package.json) |
-| Version               | <code>0.2.1</code>                                                                                                                                  |
+| Version               | <code>0.3.0</code>                                                                                                                                  |
 | Private field         | <code>Not declared</code>                                                                                                                           |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                              |
 | Platform declarations | None                                                                                                                                                |
@@ -301,7 +301,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                         |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/issues-mcp/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/issues-mcp/package.json) |
-| Version               | <code>0.2.4</code>                                                                                                                  |
+| Version               | <code>0.3.0</code>                                                                                                                  |
 | Private field         | <code>Not declared</code>                                                                                                           |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                              |
 | Platform declarations | None                                                                                                                                |
@@ -325,7 +325,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                           |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/memory-core/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/memory-core/package.json) |
-| Version               | <code>0.3.3</code>                                                                                                                    |
+| Version               | <code>0.4.0</code>                                                                                                                    |
 | Private field         | <code>Not declared</code>                                                                                                             |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                |
 | Platform declarations | None                                                                                                                                  |
@@ -348,7 +348,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                         |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/memory-mcp/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/memory-mcp/package.json) |
-| Version               | <code>0.3.5</code>                                                                                                                  |
+| Version               | <code>0.4.0</code>                                                                                                                  |
 | Private field         | <code>Not declared</code>                                                                                                           |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                              |
 | Platform declarations | None                                                                                                                                |
@@ -392,7 +392,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                                 |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/opencode-design-docs/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/opencode-design-docs/package.json) |
-| Version               | <code>0.2.4</code>                                                                                                                                          |
+| Version               | <code>0.3.0</code>                                                                                                                                          |
 | Private field         | <code>Not declared</code>                                                                                                                                   |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                                      |
 | Platform declarations | None                                                                                                                                                        |
@@ -417,7 +417,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/opencode-issues/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/opencode-issues/package.json) |
-| Version               | <code>0.2.5</code>                                                                                                                                |
+| Version               | <code>0.3.0</code>                                                                                                                                |
 | Private field         | <code>Not declared</code>                                                                                                                         |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                            |
 | Platform declarations | None                                                                                                                                              |
@@ -441,7 +441,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/opencode-memory/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/opencode-memory/package.json) |
-| Version               | <code>0.2.5</code>                                                                                                                                |
+| Version               | <code>0.3.0</code>                                                                                                                                |
 | Private field         | <code>Not declared</code>                                                                                                                         |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                            |
 | Platform declarations | None                                                                                                                                              |
@@ -463,7 +463,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                               |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/opencode-searchable/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/opencode-searchable/package.json) |
-| Version               | <code>0.2.10</code>                                                                                                                                       |
+| Version               | <code>0.3.0</code>                                                                                                                                        |
 | Private field         | <code>Not declared</code>                                                                                                                                 |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                                    |
 | Platform declarations | None                                                                                                                                                      |
@@ -505,7 +505,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                     |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/pi-design-docs/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/pi-design-docs/package.json) |
-| Version               | <code>0.2.5</code>                                                                                                                              |
+| Version               | <code>0.3.0</code>                                                                                                                              |
 | Private field         | <code>Not declared</code>                                                                                                                       |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                          |
 | Platform declarations | None                                                                                                                                            |
@@ -529,7 +529,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                           |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/pi-issues/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/pi-issues/package.json) |
-| Version               | <code>0.2.5</code>                                                                                                                    |
+| Version               | <code>0.3.0</code>                                                                                                                    |
 | Private field         | <code>Not declared</code>                                                                                                             |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                |
 | Platform declarations | None                                                                                                                                  |
@@ -553,7 +553,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                           |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/pi-memory/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/pi-memory/package.json) |
-| Version               | <code>0.2.6</code>                                                                                                                    |
+| Version               | <code>0.3.0</code>                                                                                                                    |
 | Private field         | <code>Not declared</code>                                                                                                             |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                |
 | Platform declarations | None                                                                                                                                  |
@@ -575,7 +575,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                   |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>extensions/pi-searchable/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/extensions/pi-searchable/package.json) |
-| Version               | <code>0.2.10</code>                                                                                                                           |
+| Version               | <code>0.3.0</code>                                                                                                                            |
 | Private field         | <code>Not declared</code>                                                                                                                     |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                        |
 | Platform declarations | None                                                                                                                                          |
@@ -606,40 +606,40 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Classification | Dependency                                 | Exact range                   |
 | -------------- | ------------------------------------------ | ----------------------------- |
 | Runtime        | <code>@neottia/claude-code-adapter</code>  | <code>workspace:0.3.0</code>  |
-| Runtime        | <code>@neottia/cli</code>                  | <code>workspace:0.9.1</code>  |
+| Runtime        | <code>@neottia/cli</code>                  | <code>workspace:0.10.0</code> |
 | Runtime        | <code>@neottia/config</code>               | <code>workspace:0.2.1</code>  |
-| Runtime        | <code>@neottia/config-registry</code>      | <code>workspace:0.4.3</code>  |
+| Runtime        | <code>@neottia/config-registry</code>      | <code>workspace:0.5.0</code>  |
 | Runtime        | <code>@neottia/core</code>                 | <code>workspace:0.1.0</code>  |
-| Runtime        | <code>@neottia/design-docs</code>          | <code>workspace:0.2.2</code>  |
-| Runtime        | <code>@neottia/design-docs-mcp</code>      | <code>workspace:0.2.4</code>  |
-| Runtime        | <code>@neottia/distribution</code>         | <code>workspace:0.2.1</code>  |
+| Runtime        | <code>@neottia/design-docs</code>          | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/design-docs-mcp</code>      | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/distribution</code>         | <code>workspace:0.2.2</code>  |
 | Runtime        | <code>@neottia/harness-adapter</code>      | <code>workspace:0.3.0</code>  |
-| Runtime        | <code>@neottia/issues</code>               | <code>workspace:0.2.2</code>  |
-| Runtime        | <code>@neottia/issues-design-docs</code>   | <code>workspace:0.2.1</code>  |
-| Runtime        | <code>@neottia/issues-mcp</code>           | <code>workspace:0.2.4</code>  |
-| Runtime        | <code>@neottia/memory-core</code>          | <code>workspace:0.3.3</code>  |
-| Runtime        | <code>@neottia/memory-mcp</code>           | <code>workspace:0.3.5</code>  |
+| Runtime        | <code>@neottia/issues</code>               | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/issues-design-docs</code>   | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/issues-mcp</code>           | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/memory-core</code>          | <code>workspace:0.4.0</code>  |
+| Runtime        | <code>@neottia/memory-mcp</code>           | <code>workspace:0.4.0</code>  |
 | Runtime        | <code>@neottia/opencode-adapter</code>     | <code>workspace:0.2.1</code>  |
-| Runtime        | <code>@neottia/opencode-design-docs</code> | <code>workspace:0.2.4</code>  |
-| Runtime        | <code>@neottia/opencode-issues</code>      | <code>workspace:0.2.5</code>  |
-| Runtime        | <code>@neottia/opencode-memory</code>      | <code>workspace:0.2.5</code>  |
-| Runtime        | <code>@neottia/opencode-searchable</code>  | <code>workspace:0.2.10</code> |
+| Runtime        | <code>@neottia/opencode-design-docs</code> | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/opencode-issues</code>      | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/opencode-memory</code>      | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/opencode-searchable</code>  | <code>workspace:0.3.0</code>  |
 | Runtime        | <code>@neottia/pi-adapter</code>           | <code>workspace:0.2.1</code>  |
-| Runtime        | <code>@neottia/pi-design-docs</code>       | <code>workspace:0.2.5</code>  |
-| Runtime        | <code>@neottia/pi-issues</code>            | <code>workspace:0.2.5</code>  |
-| Runtime        | <code>@neottia/pi-memory</code>            | <code>workspace:0.2.6</code>  |
-| Runtime        | <code>@neottia/pi-searchable</code>        | <code>workspace:0.2.10</code> |
-| Runtime        | <code>@neottia/repository-store</code>     | <code>workspace:0.3.4</code>  |
-| Runtime        | <code>@neottia/sdlc</code>                 | <code>workspace:0.6.1</code>  |
-| Runtime        | <code>@neottia/searchable-core</code>      | <code>workspace:0.2.7</code>  |
-| Runtime        | <code>@neottia/searchable-mcp</code>       | <code>workspace:0.2.9</code>  |
+| Runtime        | <code>@neottia/pi-design-docs</code>       | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/pi-issues</code>            | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/pi-memory</code>            | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/pi-searchable</code>        | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/repository-store</code>     | <code>workspace:0.4.0</code>  |
+| Runtime        | <code>@neottia/sdlc</code>                 | <code>workspace:0.7.0</code>  |
+| Runtime        | <code>@neottia/searchable-core</code>      | <code>workspace:0.3.0</code>  |
+| Runtime        | <code>@neottia/searchable-mcp</code>       | <code>workspace:0.3.0</code>  |
 
 ### <code>@neottia/repository-store</code>
 
 | Declaration           | Exact value                                                                                                                                     |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/repository-store/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/repository-store/package.json) |
-| Version               | <code>0.3.4</code>                                                                                                                              |
+| Version               | <code>0.4.0</code>                                                                                                                              |
 | Private field         | <code>Not declared</code>                                                                                                                       |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                          |
 | Platform declarations | None                                                                                                                                            |
@@ -659,7 +659,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                             |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/sdlc/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/sdlc/package.json) |
-| Version               | <code>0.6.1</code>                                                                                                      |
+| Version               | <code>0.7.0</code>                                                                                                      |
 | Private field         | <code>Not declared</code>                                                                                               |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                  |
 | Platform declarations | None                                                                                                                    |
@@ -698,7 +698,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                   |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/searchable-core/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/searchable-core/package.json) |
-| Version               | <code>0.2.7</code>                                                                                                                            |
+| Version               | <code>0.3.0</code>                                                                                                                            |
 | Private field         | <code>Not declared</code>                                                                                                                     |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                        |
 | Platform declarations | None                                                                                                                                          |
@@ -724,7 +724,7 @@ Each module section lists its runtime, peer, optional, and package-local develop
 | Declaration           | Exact value                                                                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifest              | [<code>packages/searchable-mcp/package.json</code>](https://github.com/dragoscirjan/neottia/blob/main/packages/searchable-mcp/package.json) |
-| Version               | <code>0.2.9</code>                                                                                                                          |
+| Version               | <code>0.3.0</code>                                                                                                                          |
 | Private field         | <code>Not declared</code>                                                                                                                   |
 | Engines               | <code>node</code> <code>^22.22.2 &#124;&#124; ^24.15.0 &#124;&#124; &gt;=26.0.0</code>                                                      |
 | Platform declarations | None                                                                                                                                        |
