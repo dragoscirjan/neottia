@@ -100,7 +100,9 @@ export async function diagnoseRepositoryPlatform(root: string): Promise<Reposito
       `Architecture ${process.arch} is certified on ${process.platform}.`,
       'UNSUPPORTED_ARCHITECTURE',
       `Architecture ${process.arch} is not certified on ${process.platform}.`,
-      'Use a certified architecture from the Repository Store support matrix.',
+      process.platform === 'darwin'
+        ? 'Use native arm64 Node.js or Bun on Apple Silicon. Intel Macs and Rosetta x64 runtimes are not supported.'
+        : 'Use a certified architecture from the Repository Store support matrix.',
     ),
   );
   checks.push(

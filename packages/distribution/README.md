@@ -54,7 +54,9 @@ Use `loadTemplateLayer()` to read an explicit source manifest. Each manifest map
 
 ## Static third-party skills
 
-`stageExternalSkills()` runs the direct `skills` dependency in an isolated temporary project with isolated home and XDG directories. It requests the universal copy target, rejects links and special files, checks file and byte limits, verifies the configured directory digest, and converts every regular file into adapter-targeted manifest assets. The external tool never writes the final Pi or OpenCode destination.
+`stageExternalSkills()` runs the packaged `skills` CLI with its patched tar parser in an isolated temporary project with isolated home and XDG directories. It requests the universal copy target, rejects links and special files, checks file and byte limits, verifies the configured directory digest, and converts every regular file into adapter-targeted manifest assets. The external tool never writes the final Pi or OpenCode destination.
+
+`mise run build` generates the self-contained CLI under `dist/vendor/skills/` from pinned development inputs. The package ships its version record, original CLI layout, and license notices for `skills`, tar, and YAML. Published consumers need neither the `skills` runtime dependency nor a tar override. Do not edit the generated CLI. Run `mise run test:distribution:bundled` for deterministic real-archive checks. Run `mise run test:packed:security` for live clean-consumer installation and audit checks. The complete validation pipeline and CI require this separate network-enabled task; default tests do not contact the package registry.
 
 ## Host configuration
 

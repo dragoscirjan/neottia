@@ -81,7 +81,7 @@ const backendDefinitions: Partial<Record<NodeJS.Platform, PlatformBackendDefinit
   darwin: {
     id: 'macos-node-api',
     platform: 'darwin',
-    architectures: ['x64', 'arm64'],
+    architectures: ['arm64'],
     runtimes: ['node', 'bun'],
     filesystemRequirement: 'a local APFS filesystem with certified publication and durability capabilities',
     leaseArtifact: 'directory',

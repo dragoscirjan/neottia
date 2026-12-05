@@ -17,12 +17,14 @@
       "launch-editor@>=2.0.0 <2.14.2": "^2.14.2",
       "undici@>=8.0.0 <8.12.2": "^8.12.2",
       "minimatch@>=10.0.0 <11.0.0": "^11.0.1",
+      "skills@1.7.0>tar": "8.1.2",
+      "node-gyp@12.4.0>tar": "8.1.2",
       "@opencode-ai/plugin>effect": "4.0.0-beta.103",
       "effect>toml": "^5.0.1"
     }
   },
   "engines": {
-    "node": ">=20.0.0",
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
     "pnpm": ">=10.0.0"
   },
   "scripts": {
@@ -51,10 +53,11 @@
     "start:debug": "pnpm --filter @neottia/core start:debug",
     "test": "node scripts/run-workspace-tests.mjs",
     "test:coverage": "vitest run --coverage",
+    "test:packed:security": "pnpm run build && node scripts/check-packed-consumers.mjs",
     "test:watch": "vitest",
     "test:runtime-catalog": "vitest run --root . scripts/runtime-package-catalog.spec.ts packages/cli/src/catalog.spec.ts",
     "typecheck": "pnpm -r run --if-present typecheck",
-    "validate": "pnpm run format:check && pnpm run runtime:catalog:check && pnpm run docs:check && pnpm run lint:check && pnpm run duplicate-check && pnpm run test:runtime-catalog && pnpm run test && pnpm run build && pnpm run config:contracts && pnpm run docs",
+    "validate": "pnpm run format:check && pnpm run runtime:catalog:check && pnpm run docs:check && pnpm run lint:check && pnpm run duplicate-check && pnpm run test:runtime-catalog && pnpm run test && pnpm run test:packed:security && pnpm run build && pnpm run config:contracts && pnpm run docs",
     "version:modules": "changeset version && pnpm run runtime:catalog:generate && pnpm run docs:dependencies:generate"
   },
   "devDependencies": {

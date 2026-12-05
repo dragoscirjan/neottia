@@ -43,6 +43,14 @@ run = "pnpm exec vitest run --root . packages/cli/src/catalog.spec.ts packages/c
 description = "Exercise installed native tools from locally packed release artifacts"
 run = "node packages/cli/test/packed-external-journey.mjs --mode source"
 
+[tasks."test:packed:security"]
+description = "Run network-enabled clean packed-consumer installs, audits, and source builds"
+run = "pnpm run test:packed:security"
+
+[tasks."test:distribution:bundled"]
+description = "Verify the bundled skills parser and clean packed consumer"
+run = "pnpm --filter @neottia/distribution test:bundled-skills"
+
 [tasks."test:runtime-catalog"]
 description = "Check runtime catalog generation and independent packaged-version consistency"
 run = "pnpm run test:runtime-catalog"
@@ -65,6 +73,10 @@ run = "NEOTTIA_TEST_PG=1 pnpm exec vitest run --root . packages/memory-core/src/
 [tasks."test:coverage"]
 description = "Run tests and generate aggregate coverage"
 run = "pnpm run test:coverage"
+
+[tasks."test:repository-store:installer"]
+description = "Verify native installation, packaged build tools, and source fallback"
+run = ["pnpm --filter @neottia/repository-store build", "pnpm --filter @neottia/repository-store test:installer"]
 
 [tasks."test:repository-store:node"]
 description = "Run repository-store tests with Node"
@@ -190,6 +202,7 @@ run = [
   "mise run duplicate-check",
   "mise run test:runtime-catalog",
   "mise run test",
+  "mise run test:packed:security",
   "mise run docs",
 ]
 

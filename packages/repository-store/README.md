@@ -12,15 +12,19 @@ The package owns byte-safe paths, SHA-256 revisions, one cross-process authority
 
 ## Requirements
 
-- Node.js 22.16 or newer, using `node:sqlite`.
+- A [supported Node.js version](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md#supported-nodejs-versions), using `node:sqlite`.
 - Bun 1.3.13 or newer, using `bun:sqlite`.
 - Linux x64 or arm64 with libc/kernel support for `renameat2(..., RENAME_NOREPLACE)` and a recognized local ext4, XFS, Btrfs, tmpfs, or overlay filesystem.
-- macOS 15 or 26 on x64 or arm64 with a local APFS volume that reports hard-link, persistent-identity, and exclusive-rename capabilities.
+- macOS 15 or 26 on Apple Silicon, using native arm64 Node.js or Bun, with a local APFS volume that reports hard-link, persistent-identity, and exclusive-rename capabilities.
 - Windows Server 2022 or 2025 on x64 with a fixed local NTFS volume that reports stable file-identity and hard-link capabilities.
 - FreeBSD 14.x on x64 with Node.js and a local writable UFS2 volume. Bun and FreeBSD arm64 are not certified.
 - Same-volume regular-file hard links.
 
 Installation downloads the exact native prebuild for the package version, platform, and architecture from the matching GitHub Release. The installer verifies its Sigstore signature against Neottia's `CI` workflow identity and source commit, then verifies its byte size and SHA-256 digest before writing it. Repository Store checks the installed digest again before loading the addon. A missing asset, network failure, or intentionally omitted optional Sigstore verifier falls back to a local source build. Set `NEOTTIA_REPOSITORY_STORE_FORCE_SOURCE_BUILD=1` to request that path explicitly; it requires a C++17 compiler, Python, Make, and the platform development headers. A local build is not publisher-signed, but Repository Store records and checks its digest before loading it. An invalid signature, malformed bundle, or digest mismatch fails installation and never falls back.
+
+Intel Macs and Rosetta x64 runtimes are not supported. The installer reports macOS x64 as unsupported and does not download or build a native addon, including when a source build is forced. Direct source builds also reject uncertified tuples before invoking the compiler. Doctor and leased filesystem operations fail closed. Existing published artifacts are unchanged.
+
+Source builds use the reviewed build tool and patched tar parser shipped under `dist/native-tools/node-gyp/`, including Python assets and license notices. No separate `node-gyp` installation or consumer tar override is required. Node header downloads retain checksum verification. `mise run build` owns this generated output; do not edit it. Run `mise run test:repository-store:installer` for deterministic local-fixture header downloads and checksum rejection. Run `mise run test:packed:security` for live packed-consumer installation, audit, and source-build checks. Both the complete validation pipeline and CI require this separate network-enabled task.
 
 The stable C Node-API addon is built from architecture-neutral source. Linux uses `renameat2(..., RENAME_NOREPLACE)` and `fsync`. macOS uses `renamex_np(..., RENAME_EXCL)` and `F_FULLFSYNC`. Windows uses `SetFileInformationByHandle(..., FileRenameInfoEx)` without replacement and the Node/Bun `fsyncSync` descriptor barrier; NTFS journals same-volume namespace mutations because Windows does not expose an unprivileged directory-descriptor flush through Node.js. FreeBSD uses exclusive regular-file hard-link publication and `fsync`; because FreeBSD 14 has no no-replace directory rename, the backend uses a complete regular-file authority lease and never applies its move primitive to directories. Repository authority acquisition checks the addon and filesystem capabilities before it creates claim or lease artifacts. FreeBSD UFS1, ZFS, network filesystems, FreeBSD arm64, Bun on FreeBSD, Windows arm64, ReFS, FAT, remote or removable Windows volumes, missing or unloadable addon builds, unavailable native operations, uncertified filesystems, and shared or network filesystems return `UNSUPPORTED_RUNTIME`. Leased canonical and cache operations, including read-only operations, are unavailable in those environments.
 

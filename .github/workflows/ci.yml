@@ -49,14 +49,6 @@ jobs:
             architecture: arm64
             tier: required
             experimental: false
-          - os: macos-26-intel
-            architecture: x64
-            tier: required
-            experimental: false
-          - os: macos-15-intel
-            architecture: x64
-            tier: required
-            experimental: false
           - os: windows-2025
             architecture: x64
             tier: required
@@ -87,6 +79,9 @@ jobs:
         id: tests
         continue-on-error: ${{ matrix.experimental }}
         run: mise run test
+      - name: Verify clean packed consumers and security
+        if: steps.tests.outcome == 'success'
+        run: mise run test:packed:security
       - name: Verify clean packed external source journey
         if: steps.tests.outcome == 'success'
         run: node packages/cli/test/packed-external-journey.mjs --mode source
@@ -149,7 +144,7 @@ jobs:
           tag="@neottia/repository-store@${current}"
           assets="$(gh release view "${tag}" --json assets --jq '.assets[].name' 2>/dev/null || true)"
           incomplete=false
-          for tuple in linux-x64 linux-arm64 darwin-x64 darwin-arm64 win32-x64 freebsd-x64; do
+          for tuple in linux-x64 linux-arm64 darwin-arm64 win32-x64 freebsd-x64; do
             name="repository-store-native-v${current}-${tuple}.node"
             for expected in "${name}" "${name}.sigstore.json" "${name}.intoto.jsonl"; do
               if ! grep -Fxq "${expected}" <<< "${assets}"; then incomplete=true; fi
@@ -176,9 +171,6 @@ jobs:
           - os: ubuntu-24.04-arm
             platform: linux
             architecture: arm64
-          - os: macos-15-intel
-            platform: darwin
-            architecture: x64
           - os: macos-15
             platform: darwin
             architecture: arm64

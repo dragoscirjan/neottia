@@ -6,7 +6,7 @@ This path installs the shared lifecycle and the default Issues and Design Docs c
 
 You need:
 
-- Node.js 22.20 or newer;
+- Node.js 22.22.2 or newer in the 22.x release line;
 - pnpm 10 or newer;
 - a supported AI coding harness: Pi, OpenCode, or Claude Code;
 - Git and a local certified filesystem for repository-backed data.

@@ -131,13 +131,13 @@ Pi and OpenCode each have native Memory, Issues, Design Docs, and Searchable ext
 
 ## Distribution
 
-`@neottia/distribution` converts adapter output into checksummed manifests and reviewable plans. Receipts track file ownership and individual host-configuration entries. Apply uses exact checksum guards, before-image journals, rollback, and recovery. Static third-party skills are acquired through the bundled `skills` package in an isolated staging project before adapters select their final paths.
+`@neottia/distribution` converts adapter output into checksummed manifests and reviewable plans. Receipts track file ownership and individual host-configuration entries. Apply uses exact checksum guards, before-image journals, rollback, and recovery. Static third-party skills are acquired through a self-contained `skills` CLI with a patched archive parser in an isolated staging project before adapters select their final paths. Storage-backed modules and the CLI require the [supported Node.js release lines](docs/get-started/requirements.md#supported-nodejs-versions).
 
 `@neottia/cli` publishes the `neottia` command. `neottia init` writes, or validates an existing, `.neottia/config.yml` for one or more harnesses; `neottia apply` compiles and installs the lifecycle from that configuration in one run, warning and skipping conflicting files; `neottia doctor` reports the Repository Store platform tuple, native backend, filesystem, durability barriers, module catalog, and installed lifecycle state. Use `neottia doctor --json` for deterministic machine-readable output. The manifest-driven `plan` / `apply --plan` commands remain for the release pipeline, where conflicts require exact per-item approval. See the [distribution guide](docs/distribution/).
 
 ## Supporting packages
 
-`@neottia/repository-store` provides filesystem authority, exact revisions, durable batches, leases, recovery, and disposable SQLite adapters on certified Linux filesystems, macOS/APFS, native Windows/NTFS, and FreeBSD 14.x/UFS2 targets. Its installer verifies version-pinned Sigstore-signed native prebuilds from GitHub Releases and retains an explicit source-build fallback. FreeBSD support is Node.js-only and x64-only. `@neottia/core` remains a template-level greeting utility. `@neottia/release` publishes a versioned bill of materials, while private `@neottia/testkit` supplies temporary adapter conformance environments and other repository test helpers.
+`@neottia/repository-store` provides filesystem authority, exact revisions, durable batches, leases, recovery, and disposable SQLite adapters on certified Linux filesystems, Apple Silicon macOS/APFS, native Windows/NTFS, and FreeBSD 14.x/UFS2 targets. Its installer verifies version-pinned Sigstore-signed native prebuilds from GitHub Releases and retains an explicit source-build fallback. FreeBSD support is Node.js-only and x64-only. `@neottia/core` remains a template-level greeting utility. `@neottia/release` publishes a versioned bill of materials, while private `@neottia/testkit` supplies temporary adapter conformance environments and other repository test helpers.
 
 ## Documentation
 

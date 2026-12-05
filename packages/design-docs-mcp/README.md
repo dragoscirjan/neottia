@@ -1,6 +1,6 @@
 # @neottia/design-docs-mcp
 
-Generic stdio MCP server for all 13 Design Docs tools. It requires Node.js 22.16 or newer and a supported filesystem platform.
+Generic stdio MCP server for all 13 Design Docs tools. It requires a [supported Node.js version](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md#supported-nodejs-versions) and a supported filesystem platform.
 
 ```sh
 pnpm dlx @neottia/design-docs-mcp

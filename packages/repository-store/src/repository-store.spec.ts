@@ -153,7 +153,7 @@ describe('repository canonical store', () => {
   it('certifies only the supported platform and architecture tuples', () => {
     expect(isCertifiedRepositoryPlatform('linux', 'x64')).toBe(true);
     expect(isCertifiedRepositoryPlatform('linux', 'arm64')).toBe(true);
-    expect(isCertifiedRepositoryPlatform('darwin', 'x64')).toBe(true);
+    expect(isCertifiedRepositoryPlatform('darwin', 'x64')).toBe(false);
     expect(isCertifiedRepositoryPlatform('darwin', 'arm64')).toBe(true);
     expect(isCertifiedRepositoryPlatform('win32', 'x64')).toBe(true);
     expect(isCertifiedRepositoryPlatform('freebsd', 'x64')).toBe(true);

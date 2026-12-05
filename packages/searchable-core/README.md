@@ -8,7 +8,7 @@ Search, fetch, stash, grep, and ask services for repository-local web research. 
 pnpm add @neottia/searchable-core
 ```
 
-Node.js 22.16 or newer is required. Canonical stash files and the SQLite FTS cache require a filesystem supported by `@neottia/repository-store`.
+Use a [supported Node.js version](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md#supported-nodejs-versions). Canonical stash files and the SQLite FTS cache require a filesystem supported by `@neottia/repository-store`.
 
 ## Configure
 

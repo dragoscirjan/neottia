@@ -19,7 +19,7 @@ pnpm --version
 command -v neottia
 ```
 
-**Fix:** Use Node.js 22.20 or newer and pnpm 10 or newer. Reinstall `@neottia/cli` from a trusted registry. Claude Code runtime modules also need `npx` on `PATH`.
+**Fix:** Use Node.js 22.22.2 or newer in the 22.x release line and pnpm 10 or newer. Reinstall `@neottia/cli` from a trusted registry. Claude Code runtime modules also need `npx` on `PATH`.
 
 ## `apply` reports a conflict
 
