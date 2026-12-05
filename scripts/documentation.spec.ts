@@ -172,6 +172,107 @@ function documentedTools(path: string): string[] {
 }
 
 describe('documentation contracts', () => {
+  it('keeps certified CI and native release targets aligned with macOS arm64-only support', () => {
+    interface Job {
+      strategy?: {
+        matrix: {
+          include: Array<{
+            os: string;
+            platform?: string;
+            architecture: string;
+            tier?: string;
+            experimental?: boolean;
+          }>;
+        };
+      };
+      steps?: Array<{ run?: string }>;
+    }
+    const source = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
+    const workflow = parseDocument(source).toJS() as { jobs: Record<string, Job> };
+    expect(workflow.jobs.test?.strategy?.matrix.include).toEqual([
+      { os: 'ubuntu-latest', architecture: 'x64', tier: 'required', experimental: false },
+      { os: 'ubuntu-24.04-arm', architecture: 'arm64', tier: 'required', experimental: false },
+      { os: 'macos-26', architecture: 'arm64', tier: 'required', experimental: false },
+      { os: 'macos-15', architecture: 'arm64', tier: 'required', experimental: false },
+      { os: 'windows-2025', architecture: 'x64', tier: 'required', experimental: false },
+      { os: 'windows-2022', architecture: 'x64', tier: 'required', experimental: false },
+    ]);
+    const expected = ['darwin-arm64', 'freebsd-x64', 'linux-arm64', 'linux-x64', 'win32-x64'];
+    expect(workflow.jobs['native-prebuild-freebsd']).toBeDefined();
+    const nativeTargets = workflow.jobs['native-prebuilds']?.strategy?.matrix.include.map(
+      ({ platform, architecture }) => `${platform}-${architecture}`,
+    );
+    expect([...(nativeTargets ?? []), 'freebsd-x64'].sort()).toEqual(expected);
+    const detectionScript = workflow.jobs['release-state']?.steps?.map((step) => step.run ?? '').join('\n') ?? '';
+    expect(/for tuple in ([^;]+); do/u.exec(detectionScript)?.[1]?.split(' ').sort()).toEqual(expected);
+    expect(source).not.toContain('darwin-x64');
+    expect(source).not.toContain('-intel');
+    for (const path of ['docs/get-started/requirements.md', 'docs/repository-store.md']) {
+      const macOS = readFileSync(join(root, path), 'utf8')
+        .split('\n')
+        .find((line) => line.startsWith('| macOS'));
+      expect(macOS).toContain('arm64');
+      expect(macOS).not.toContain('x64');
+    }
+  });
+
+  it('requires explicit live packed-consumer validation in complete pipelines and every platform CI', () => {
+    const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+      scripts: Record<string, string>;
+    };
+    expect(manifest.scripts.validate).toContain('pnpm run test:packed:security');
+    expect(manifest.scripts['test:packed:security']).toContain('scripts/check-packed-consumers.mjs');
+    expect(readFileSync(join(root, 'mise.toml'), 'utf8')).toContain('"mise run test:packed:security"');
+    const workflow = parseDocument(readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8')).toJS() as {
+      jobs: { test: { steps: Array<{ run?: string }> } };
+    };
+    expect(workflow.jobs.test.steps.some((step) => step.run === 'mise run test:packed:security')).toBe(true);
+    expect(readFileSync(join(root, '.github/workflows/repository-store.yml'), 'utf8')).toContain(
+      'pnpm run test:packed:security',
+    );
+  });
+
+  it('links installation prerequisites to the complete supported Node range', () => {
+    expect(readFileSync(join(root, 'docs/get-started/index.md'), 'utf8')).toContain(
+      '[supported Node.js version](./requirements.md)',
+    );
+    expect(readFileSync(join(root, 'docs/harnesses/claude-code.md'), 'utf8')).toContain(
+      '[supported Node.js version](../get-started/requirements.md)',
+    );
+  });
+
+  it('aligns the supported Node release lines for every storage-backed runtime consumer', () => {
+    const expected = '^22.22.2 || ^24.15.0 || >=26.0.0';
+    const manifests = workspaceManifests().map(
+      (path) =>
+        JSON.parse(readFileSync(join(root, path), 'utf8')) as {
+          name: string;
+          engines?: { node?: string };
+          dependencies?: Record<string, string>;
+          optionalDependencies?: Record<string, string>;
+        },
+    );
+    const affected = new Set(['@neottia/repository-store']);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const manifest of manifests) {
+        const dependencies = { ...manifest.dependencies, ...manifest.optionalDependencies };
+        if (!affected.has(manifest.name) && Object.keys(dependencies).some((name) => affected.has(name))) {
+          affected.add(manifest.name);
+          changed = true;
+        }
+      }
+    }
+    // The global bill of materials has no JavaScript entry and is prepared separately.
+    for (const manifest of manifests.filter((item) => affected.has(item.name) && item.name !== '@neottia/release')) {
+      expect({ name: manifest.name, engine: manifest.engines?.node }).toEqual({
+        name: manifest.name,
+        engine: expected,
+      });
+    }
+  });
+
   it('regenerates dependency references before the release action commits version changes', () => {
     const config = parseDocument(readFileSync(join(root, '.github/tempel-release.yml'), 'utf8')).toJS() as {
       versioning: { update_lockfile: boolean; after: string[] };

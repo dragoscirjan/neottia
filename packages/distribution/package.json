@@ -31,18 +31,20 @@
     "node": ">=22.20.0"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node scripts/build-skills.mjs",
     "test": "vitest run --root ../.. packages/distribution/src",
+    "test:bundled-skills": "pnpm run build && vitest run --root ../.. packages/distribution/src/bundled-skills.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@neottia/harness-adapter": "workspace:^",
-    "jsonc-parser": "^3.3.1",
-    "skills": "^1.7.0"
+    "jsonc-parser": "^3.3.1"
   },
   "devDependencies": {
     "@templ-project/tsconfig": "^0.4.2",
     "@types/node": "^26.6.4",
+    "esbuild": "^0.28.2",
+    "skills": "1.7.0",
     "typescript": "^5.9.3",
     "vitest": "^5.0.3"
   }

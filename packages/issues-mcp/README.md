@@ -1,6 +1,6 @@
 # @neottia/issues-mcp
 
-Generic stdio MCP server for all 17 Issues tools. It requires Node.js 22.16 or newer and the supported filesystem platform.
+Generic stdio MCP server for all 17 Issues tools. It requires a [supported Node.js version](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md#supported-nodejs-versions) and the supported filesystem platform.
 
 ```sh
 pnpm dlx @neottia/issues-mcp

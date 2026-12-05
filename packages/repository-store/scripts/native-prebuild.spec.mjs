@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, it } from 'vitest';
 import { assembleNativePrebuilds } from './assemble-native-prebuilds.mjs';
+import { buildNativeFromSource } from './build-native.mjs';
 import { installNative } from './install-native.mjs';
 import {
   NativePrebuildAvailabilityError,
@@ -35,6 +36,48 @@ afterEach(() => {
 });
 
 describe('native prebuild installer', () => {
+  it('certifies macOS arm64 and retains every non-macOS release target', () => {
+    assert.deepEqual(certifiedTuples.map(({ platform, architecture }) => `${platform}-${architecture}`).sort(), [
+      'darwin-arm64',
+      'freebsd-x64',
+      'linux-arm64',
+      'linux-x64',
+      'win32-x64',
+    ]);
+  });
+
+  it.each([false, true])('rejects macOS x64 before downloads or source fallback, forced=%s', async (forced) => {
+    const fixture = createFixture();
+    const warnings = [];
+    const result = await installNative({
+      root: fixture.root,
+      platform: 'darwin',
+      architecture: 'x64',
+      environment: forced ? { NEOTTIA_REPOSITORY_STORE_FORCE_SOURCE_BUILD: '1' } : {},
+      fetchImplementation: async () => assert.fail('macOS x64 must not reach the network'),
+      buildFromSource: () => assert.fail('macOS x64 must not build from source'),
+      logger: { warn: (message) => warnings.push(message) },
+    });
+    assert.equal(result.status, 'unsupported');
+    assert.match(warnings.join('\n'), /darwin-x64.*arm64/);
+    assert.equal(existsSync(join(fixture.root, 'build')), false);
+  });
+
+  it('rejects direct macOS x64 source builds before invoking the compiler', () => {
+    const fixture = createFixture();
+    assert.throws(
+      () =>
+        buildNativeFromSource({
+          root: join(fixture.root, 'must-not-build'),
+          platform: 'darwin',
+          architecture: 'x64',
+          stdio: 'pipe',
+          spawn: () => assert.fail('macOS x64 must not invoke node-gyp'),
+        }),
+      /unsupported.*darwin-x64.*arm64/,
+    );
+  });
+
   it('installs a prebuild only after signature, size, and digest verification', async () => {
     const fixture = createFixture();
     let verified = false;

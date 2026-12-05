@@ -119,7 +119,7 @@ Files must remain below the manifest directory. Symbolic links, checksum mismatc
 
 ## Static third-party skills
 
-Static third-party skills use the [`skills`](https://www.npmjs.com/package/skills) package. Neottia invokes its direct dependency without a shell and without downloading a package at runtime.
+Static third-party skills use the [`skills`](https://www.npmjs.com/package/skills) package. Neottia invokes a self-contained CLI shipped inside `@neottia/distribution`, without a shell or a package download at runtime. The build bundles the reviewed CLI with a patched tar parser and includes their license notices. Consumer projects do not need a tar override.
 
 The command runs in a temporary project with temporary home and XDG directories. It copies requested skills to a universal staging directory. Neottia then:
 

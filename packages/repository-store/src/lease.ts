@@ -738,6 +738,7 @@ function readOwner(
   const stagingPeer = allowInterruptedClaimLink
     ? interruptedClaimPeer(path, initialIdentity, allowInterruptedReleaseLink)
     : undefined;
+  if (initialIdentity !== undefined) emitFilesystemFault('lease-owner-peer-observed', path);
   let file: ReturnType<typeof readRegularFileWithIdentity>;
   try {
     file = readRegularFileWithIdentity(path, MAX_LEASE_METADATA_BYTES, {
@@ -770,6 +771,9 @@ function readOwner(
       unlinkedAsIdentityChange: true,
     });
   }
+  // A peer captured from the previous claim cannot authenticate its replacement's metadata.
+  if (initialIdentity !== undefined && !sameIdentity(initialIdentity, file.identity))
+    throw new PathSafetyError('Interrupted claim identity changed before owner read.', 'IDENTITY_CHANGED');
   const owner = JSON.parse(new TextDecoder().decode(file.bytes)) as Partial<OwnerMetadata>;
   if (
     owner.version !== 1 ||

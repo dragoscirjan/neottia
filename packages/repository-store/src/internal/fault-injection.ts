@@ -36,6 +36,7 @@ export type LeaseFaultEvent = (typeof LEASE_FAULT_EVENTS)[number];
 /** Filesystem boundaries used to reproduce path and durability races. */
 export const FILESYSTEM_FAULT_EVENTS = [
   'bounded-read-opened',
+  'lease-owner-peer-observed',
   'before-exact-publication',
   'before-exact-removal',
   'before-exact-evacuation',

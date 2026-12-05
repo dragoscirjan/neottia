@@ -1,6 +1,6 @@
 # @neottia/memory-mcp
 
-Generic stdio MCP server for the nine Memory tools. It requires Node.js 22.16 or newer and the selected Memory backend's platform requirements.
+Generic stdio MCP server for the nine Memory tools. It requires a [supported Node.js version](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md#supported-nodejs-versions) and the selected Memory backend's platform requirements.
 
 ```sh
 pnpm dlx @neottia/memory-mcp

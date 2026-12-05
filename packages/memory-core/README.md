@@ -4,7 +4,7 @@ Typed Memory library with filesystem-canonical YAML or PostgreSQL storage.
 
 ## Requirements and installation
 
-Filesystem Memory requires Node.js 22.16 or newer on a supported Linux local filesystem. PostgreSQL Memory requires Node.js 22.16 or newer and deployment-owned credentials and scope. See the [requirements guide](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md).
+Filesystem Memory requires a [supported Node.js version](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md#supported-nodejs-versions) on a supported Linux local filesystem. PostgreSQL Memory requires a [supported Node.js version](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md#supported-nodejs-versions) and deployment-owned credentials and scope. See the [requirements guide](https://github.com/dragoscirjan/neottia/blob/main/docs/get-started/requirements.md).
 
 ```sh
 pnpm add @neottia/memory-core

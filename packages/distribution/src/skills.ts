@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readdir, readFile, rm, lstat } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative } from 'node:path';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { targetPath } from '@neottia/harness-adapter';
 
@@ -95,11 +95,9 @@ export async function stageExternalSkills(options: StageExternalSkillsOptions): 
   }
 }
 
-/** Resolves the direct dependency's local CLI instead of downloading a package. */
+/** Resolves the build-owned CLI with its patched parser, without a runtime package download. */
 export function resolveSkillsBin(): string {
-  const require = createRequire(import.meta.url);
-  const packageJson = require.resolve('skills/package.json');
-  return join(dirname(packageJson), 'bin', 'cli.mjs');
+  return fileURLToPath(new URL('../dist/vendor/skills/bin/cli.mjs', import.meta.url));
 }
 
 /** Computes the exact digest expected in static skill configuration. */

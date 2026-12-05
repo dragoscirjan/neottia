@@ -8,20 +8,24 @@
 pnpm add @neottia/repository-store
 ```
 
-Repository Store requires Node.js 22.16 or newer or Bun 1.3.13 or newer on a tuple that lists that runtime.
+Repository Store requires a [supported Node.js version](/get-started/requirements#supported-nodejs-versions) or Bun 1.3.13 or newer on a tuple that lists that runtime.
 
 The npm installer downloads a version-pinned native prebuild from the matching `@neottia/repository-store` GitHub Release. Each release manifest fixes the artifact name, platform, architecture, source commit, byte size, SHA-256 digest, Sigstore bundle, and GitHub provenance attestation. The installer accepts a binary only when its Sigstore certificate identifies Neottia's `CI` workflow and the package's source commit, and when its size and digest match the manifest. Repository Store checks the digest again before it loads the addon, which detects binary changes after installation.
 
 A missing asset, network failure, or intentionally omitted optional Sigstore verifier falls back to a local source build. Set `NEOTTIA_REPOSITORY_STORE_FORCE_SOURCE_BUILD=1` to force this path for offline installation or auditing. Source installation requires a C++17 compiler, Python, Make, and the platform development headers used by Node-API. A local build is not publisher-signed; the installer records its digest, and Repository Store checks that digest before loading it. Signature failures, malformed metadata, oversized downloads, and checksum mismatches fail closed. The installer removes temporary downloads and does not load them.
+
+Source builds use the build-owned Node-API tool and patched tar parser shipped in the package. Users do not install `node-gyp` separately. The package includes the Python build files and third-party license notices under `dist/native-tools/node-gyp/`. Downloaded Node headers still require checksum verification before use. Build output is generated, not maintained by hand.
 
 The following platform combinations are supported:
 
 | Operating system             | Architectures | Runtimes     | Filesystems                               | Native guarantees                                                                                                                          |
 | ---------------------------- | ------------- | ------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Linux                        | x64, arm64    | Node.js, Bun | Local ext4, XFS, Btrfs, tmpfs, or overlay | `renameat2(RENAME_NOREPLACE)`, `fsync`, same-volume regular-file hard links                                                                |
-| macOS 15 and 26              | x64, arm64    | Node.js, Bun | Local APFS                                | `renamex_np(RENAME_EXCL)`, `F_FULLFSYNC`, persistent object identity, same-volume regular-file hard links                                  |
+| macOS 15 and 26              | arm64         | Node.js, Bun | Local APFS                                | `renamex_np(RENAME_EXCL)`, `F_FULLFSYNC`, persistent object identity, same-volume regular-file hard links                                  |
 | Windows Server 2022 and 2025 | x64           | Node.js, Bun | Local NTFS                                | `SetFileInformationByHandle(FileRenameInfoEx)` without replacement, native descriptor commit, NTFS journaling, stable identity, hard links |
 | FreeBSD 14.x                 | x64           | Node.js      | Local UFS2                                | Exclusive regular-file hard-link publication, `fsync`, UFS2 birth-time identity, and a regular-file authority lease                        |
+
+macOS supports only Apple Silicon with a native arm64 Node.js or Bun runtime. Intel Macs and Rosetta x64 runtimes are not supported. The installer reports an unsupported tuple and skips native setup. Neither automatic fallback nor `NEOTTIA_REPOSITORY_STORE_FORCE_SOURCE_BUILD=1` enables macOS x64. Direct source builds reject uncertified tuples before invoking the compiler. Existing published artifacts are unchanged.
 
 Repository authority acquisition checks the native addon and filesystem capabilities before it creates claim or lease artifacts. Windows requires a fixed local NTFS volume; ReFS, FAT, UNC and mapped network roots, removable volumes, and Windows arm64 fail closed. FreeBSD requires a local writable `ufs` mount, a UFS2 birth-time field, and a working directory `fsync`; UFS1, ZFS, network filesystems, FreeBSD arm64, and Bun on FreeBSD are not certified. Other uncertified filesystems, unavailable native operations, and shared or network filesystems fail with `UnsupportedRuntimeError` before leased work.
 
@@ -85,6 +89,8 @@ await withRepositoryLease(root, async (lease) => {
 ## Leases, cancellation, and recovery
 
 `withRepositoryLease` serializes all domains under one authority. Options and `OperationControl` support abort signals, absolute deadlines, and acquisition waits. Independent same-process calls queue in order; nested acquisition in one active call chain fails.
+
+If a claim's captured identity differs from the file read for its owner metadata, acquisition verifies fresh state instead of combining observations from different claims. A stable token or staging-link mismatch still fails closed; no unrelated claim is removed.
 
 Use an abort signal and absolute epoch deadline for bounded lease work. Recovery runs before the callback; an explicit pass returns the evidence arrays:
 

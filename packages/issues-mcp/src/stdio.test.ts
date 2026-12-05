@@ -13,8 +13,7 @@ let transport: StdioClientTransport | undefined;
 let project: TempIssueProject | undefined;
 let packedRoot: string | undefined;
 let packedEntry = '';
-// Keep child cleanup within the Intel macOS timeout policy in vitest.config.js.
-const packagedProcessShutdownTimeout = process.platform === 'darwin' && process.arch === 'x64' ? 15_000 : 5_000;
+const packagedProcessShutdownTimeout = 5_000;
 
 beforeAll(() => {
   // Package only already-built output; all generated test artifacts stay temporary.

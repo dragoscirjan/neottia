@@ -27,7 +27,6 @@ export const NATIVE_RECEIPT_RELATIVE_PATH = join('build', 'Release', 'repository
 export const certifiedTuples = Object.freeze([
   Object.freeze({ platform: 'linux', architecture: 'x64' }),
   Object.freeze({ platform: 'linux', architecture: 'arm64' }),
-  Object.freeze({ platform: 'darwin', architecture: 'x64' }),
   Object.freeze({ platform: 'darwin', architecture: 'arm64' }),
   Object.freeze({ platform: 'win32', architecture: 'x64' }),
   Object.freeze({ platform: 'freebsd', architecture: 'x64' }),
@@ -71,6 +70,12 @@ export function tupleKey(platform, architecture) {
 
 export function isCertifiedTuple(platform, architecture) {
   return certifiedTuples.some((tuple) => tuple.platform === platform && tuple.architecture === architecture);
+}
+
+export function unsupportedNativePlatformMessage(platform, architecture) {
+  const guidance =
+    platform === 'darwin' ? ' macOS requires a native arm64 Node.js or Bun runtime on Apple Silicon.' : '';
+  return `Repository Store native backend is unsupported on ${tupleKey(platform, architecture)}.${guidance}`;
 }
 
 export function releaseTag(version) {

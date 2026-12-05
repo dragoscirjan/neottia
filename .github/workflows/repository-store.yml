@@ -72,3 +72,4 @@ jobs:
             node packages/repository-store/test/freebsd-native-smoke.mjs
             pnpm --filter @neottia/repository-store test:node
             node packages/cli/test/packed-external-journey.mjs --mode source
+            pnpm run test:packed:security
