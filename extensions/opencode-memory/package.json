@@ -1,6 +1,6 @@
 {
   "name": "@neottia/opencode-memory",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "OpenCode plugin: in-process memory tools from @neottia/memory-core",
   "author": "Dragos Cirjan",
   "license": "MIT",

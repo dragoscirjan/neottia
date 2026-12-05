@@ -10,22 +10,22 @@ export interface CatalogEntry {
 /** Exact first-party runtime versions, generated during versioning rather than resolved at runtime. */
 export const RUNTIME_PACKAGE_CATALOG: Readonly<Record<string, readonly CatalogEntry[]>> = Object.freeze({
   'claude-code': Object.freeze([
-    { logicalId: 'memory', version: '0.3.5' },
-    { logicalId: 'issues', version: '0.2.4' },
-    { logicalId: 'design-docs', version: '0.2.4' },
-    { logicalId: 'searchable', version: '0.2.9' },
+    { logicalId: 'memory', version: '0.4.0' },
+    { logicalId: 'issues', version: '0.3.0' },
+    { logicalId: 'design-docs', version: '0.3.0' },
+    { logicalId: 'searchable', version: '0.3.0' },
   ] as const),
   pi: Object.freeze([
-    { logicalId: 'memory', version: '0.2.6' },
-    { logicalId: 'issues', version: '0.2.5' },
-    { logicalId: 'design-docs', version: '0.2.5' },
-    { logicalId: 'searchable', version: '0.2.10' },
+    { logicalId: 'memory', version: '0.3.0' },
+    { logicalId: 'issues', version: '0.3.0' },
+    { logicalId: 'design-docs', version: '0.3.0' },
+    { logicalId: 'searchable', version: '0.3.0' },
   ] as const),
   opencode: Object.freeze([
-    { logicalId: 'memory', version: '0.2.5' },
-    { logicalId: 'issues', version: '0.2.5' },
-    { logicalId: 'design-docs', version: '0.2.4' },
-    { logicalId: 'searchable', version: '0.2.10' },
+    { logicalId: 'memory', version: '0.3.0' },
+    { logicalId: 'issues', version: '0.3.0' },
+    { logicalId: 'design-docs', version: '0.3.0' },
+    { logicalId: 'searchable', version: '0.3.0' },
   ] as const),
 });
 

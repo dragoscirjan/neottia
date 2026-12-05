@@ -1,5 +1,24 @@
 # @neottia/cli
 
+## 0.10.0
+
+### Minor Changes
+
+- [#314](https://github.com/dragoscirjan/neottia/pull/314) [`f65fca8`](https://github.com/dragoscirjan/neottia/commit/f65fca86eb5544ac44d11b27635c2695e853aabe) Thanks [@dragoscirjan](https://github.com/dragoscirjan)! - Resolve vulnerable archive dependencies for published consumers. Ship the reviewed external skills CLI and native source-build tool with patched tar 8.1.2, complete tool assets and license notices, instead of vulnerable runtime dependency chains. Upgrade Sigstore to the fixed verifier and require Node.js ^22.22.2 || ^24.15.0 || >=26.0.0 for storage-backed modules and their consumers. Preserve Bun support, native signature/digest/source-claim verification, source fallback, and archive/checksum limits.
+
+### Patch Changes
+
+- [#310](https://github.com/dragoscirjan/neottia/pull/310) [`9909cb6`](https://github.com/dragoscirjan/neottia/commit/9909cb6b05f16a062696ae14e4bbc81662444741) Thanks [@dragoscirjan](https://github.com/dragoscirjan)! - Synchronize the packaged runtime catalog with the current Pi, OpenCode and Claude Code MCP package versions. Regenerate its exact pins after module versioning and check all twelve entries against independent package manifests.
+- Updated dependencies [[`f65fca8`](https://github.com/dragoscirjan/neottia/commit/f65fca86eb5544ac44d11b27635c2695e853aabe), [`f65fca8`](https://github.com/dragoscirjan/neottia/commit/f65fca86eb5544ac44d11b27635c2695e853aabe), [`66421db`](https://github.com/dragoscirjan/neottia/commit/66421db06e60c05b4ecc4bb78ff2e4f6be2c9782)]:
+  - @neottia/repository-store@0.4.0
+  - @neottia/config-registry@0.5.0
+  - @neottia/design-docs@0.3.0
+  - @neottia/issues@0.3.0
+  - @neottia/memory-core@0.4.0
+  - @neottia/sdlc@0.7.0
+  - @neottia/searchable-core@0.3.0
+  - @neottia/distribution@0.2.2
+
 ## 0.9.1
 
 ### Patch Changes

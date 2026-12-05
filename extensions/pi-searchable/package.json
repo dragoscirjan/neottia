@@ -1,6 +1,6 @@
 {
   "name": "@neottia/pi-searchable",
-  "version": "0.2.10",
+  "version": "0.3.0",
   "description": "In-process Pi tools for Neottia Searchable",
   "author": "Dragos Cirjan",
   "license": "MIT",

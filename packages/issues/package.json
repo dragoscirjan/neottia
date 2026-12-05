@@ -1,6 +1,6 @@
 {
   "name": "@neottia/issues",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Filesystem-canonical issue management with a disposable SQLite FTS5 cache",
   "author": "Dragos Cirjan",
   "license": "MIT",
